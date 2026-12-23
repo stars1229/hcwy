@@ -1,0 +1,3683 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>千年吴航 · 长乐文旅</title>
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+  <style>
+@charset "UTF-8";
+
+/* ===== 长乐吴航文旅宣传网站 · 共享样式（兼容加固版） ===== */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: #f7f1e6;
+  color: #2b2620;
+  font-weight: 400;
+  line-height: 1.8;
+  min-width: 1024px;
+}
+
+h1, h2, h3, .serif {
+  font-family: "Noto Serif SC", "SimSun", "Songti SC", serif;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* 图片防拉伸：统一按容器裁切，超宽屏不变形 */
+img {
+  display: block;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ===== 滚动进场动画 ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(38px);
+  transition: opacity .8s cubic-bezier(.22,.61,.36,1), transform .8s cubic-bezier(.22,.61,.36,1);
+  will-change: opacity, transform;
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+.reveal.delay-1 { transition-delay: .12s; }
+.reveal.delay-2 { transition-delay: .24s; }
+.reveal.delay-3 { transition-delay: .36s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+.container {
+  width: 1200px;
+  max-width: 92%;
+  margin: 0 auto;
+}
+
+/* ===== 顶部导航 ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #1f3a5f;
+  box-shadow: 0 2px 10px rgba(0,0,0,.18);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 72px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+}
+
+.brand-seal {
+  min-width: 42px;
+  height: 42px;
+  padding: 0 12px;
+  background: #8c2f2f;
+  border: 2px solid #b8893a;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Noto Serif SC", serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  color: #ffffff;
+  transition: background .25s ease, transform .25s ease;
+}
+.brand:hover .brand-seal { background: #a33a3a; transform: translateY(-1px); }
+
+.brand-text .zh {
+  font-family: "Noto Serif SC", serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #ffffff;
+}
+
+.brand-text .en {
+  font-size: 11px;
+  color: #c9d4e2;
+  letter-spacing: 1px;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 10px;
+  list-style: none;
+}
+
+.nav-menu a {
+  position: relative;
+  display: block;
+  padding: 10px 16px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: 4px;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: background .25s ease, color .25s ease, transform .25s ease;
+}
+
+/* 鼠标经过：金色下划线由中间向两侧展开 + 轻微上浮 */
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 4px;
+  height: 3px;
+  border-radius: 3px;
+  background: #f3d99a;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform .28s cubic-bezier(.22,.61,.36,1);
+}
+.nav-menu a:hover { background: rgba(255,255,255,.16); color: #ffffff; transform: translateY(-2px); }
+.nav-menu a:hover::after,
+.nav-menu a.active::after { transform: scaleX(1); }
+.nav-menu a.active { background: #8c2f2f; color: #ffffff; }
+
+/* 拖拽经过的目标选项卡：高亮放大 */
+.nav-menu a.drag-over {
+  background: #f3d99a !important;
+  color: #1f3a5f !important;
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,.28);
+}
+.nav-menu a.drag-over::after { background: #8c2f2f; transform: scaleX(1); }
+
+/* 拖拽时禁止文本选择、全局抓取光标 */
+body.nav-dragging {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grabbing;
+}
+body.nav-dragging .nav-menu a { cursor: grabbing; }
+
+/* 跟随鼠标的拖拽预览胶囊 */
+.drag-ghost {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: #1f3a5f;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid #f3d99a;
+  border-radius: 999px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.35);
+  transform: translate(14px, 14px) scale(.96);
+  opacity: 0;
+  transition: opacity .15s ease, transform .12s ease;
+}
+.drag-ghost.show { opacity: 1; transform: translate(14px, 14px) scale(1); }
+.drag-ghost .dg-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #f3d99a;
+  box-shadow: 0 0 8px #f3d99a;
+}
+.drag-ghost .dg-hint {
+  font-size: 12px;
+  font-weight: 400;
+  color: #c9d4e2;
+  margin-left: 4px;
+}
+.drag-ghost.ready { background: #8c2f2f; border-color: #f3d99a; }
+.drag-ghost.ready .dg-hint { color: #f3e3c4; }
+
+/* ===== 首屏 Banner ===== */
+.hero {
+  position: relative;
+  height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #ffffff;
+  background: linear-gradient(rgba(20,35,55,.45), rgba(20,35,55,.55)),
+              url("assets/hero.jpg") center/cover no-repeat;
+}
+
+.hero-inner { position: relative; z-index: 2; }
+
+.hero .eyebrow {
+  font-size: 16px;
+  letter-spacing: 6px;
+  color: #f3e3c4;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  text-shadow: 0 3px 12px rgba(0,0,0,.4);
+  margin-bottom: 18px;
+}
+
+.hero p {
+  font-size: 18px;
+  max-width: 720px;
+  margin: 0 auto;
+  color: #f2eadf;
+}
+
+.hero-btn {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 12px 36px;
+  background: #8c2f2f;
+  color: #ffffff;
+  border: 1px solid #b8893a;
+  border-radius: 4px;
+  letter-spacing: 3px;
+  font-size: 16px;
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+.hero-btn:hover { background: #6e2323; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(140,47,47,.35); }
+
+/* ===== 通用区块 ===== */
+.section { padding: 64px 0; }
+
+.section-head { text-align: center; margin-bottom: 44px; }
+
+.section-head .kicker {
+  color: #8c2f2f;
+  letter-spacing: 4px;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.section-head h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1f3a5f;
+  letter-spacing: 3px;
+}
+
+.section-head .divider {
+  width: 64px; height: 3px;
+  background: #b8893a;
+  margin: 16px auto 0;
+  transition: width .4s ease;
+}
+.section-head:hover .divider { width: 96px; }
+
+.lead {
+  max-width: 880px;
+  margin: 0 auto;
+  text-align: center;
+  color: #554d43;
+  font-size: 16px;
+}
+
+/* 图文双栏（flex 兜底，左右分列） */
+.two-col {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+.two-col > .col-text, .two-col > .col-img { flex: 1 1 0%; min-width: 0; }
+
+.two-col.reverse .col-img { order: 2; }
+
+.col-img {
+  height: 360px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(60,45,20,.18);
+}
+
+.col-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+.col-img:hover img { transform: scale(1.05); }
+
+.col-text h3 {
+  font-size: 24px;
+  color: #1f3a5f;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+
+.col-text p { color: #2b2620; margin-bottom: 14px; }
+
+/* 卡片网格（flex 布局） */
+.grid-3 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+.grid-3 > * { flex: 0 0 calc((100% - 56px) / 3); }
+
+.grid-4 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.grid-4 > * { flex: 0 0 calc((100% - 72px) / 4); }
+
+.card {
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(60,45,20,.12);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.card:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(60,45,20,.2); }
+
+.card-img { height: 210px; overflow: hidden; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.card:hover .card-img img { transform: scale(1.06); }
+
+.card-body { padding: 20px 22px; }
+.card-body h3 { font-size: 19px; color: #1f3a5f; margin-bottom: 10px; }
+.card-body p { font-size: 14px; color: #554d43; }
+
+.tag {
+  display: inline-block;
+  padding: 3px 12px;
+  background: #efe6d4;
+  color: #8c2f2f;
+  font-size: 13px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+/* 数据条 */
+.stats {
+  display: flex;
+  gap: 24px;
+  background: #1f3a5f;
+  border-radius: 12px;
+  padding: 36px 28px;
+  color: #ffffff;
+}
+.stats > .stat { flex: 1 1 0%; }
+
+.stat .num {
+  font-family: "Noto Serif SC", serif;
+  font-size: 34px;
+  font-weight: 700;
+  color: #f3d99a;
+}
+.stat .label { font-size: 14px; color: #c9d4e2; margin-top: 6px; }
+
+/* 图片画廊 */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+.gallery > figure { flex: 0 0 calc((100% - 44px) / 3); }
+.gallery figure {
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(60,45,20,.12);
+}
+.gallery img { width: 100%; height: 230px; object-fit: cover; }
+.gallery figcaption { padding: 14px 16px; font-size: 14px; color: #554d43; }
+
+/* 信息表 */
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(60,45,20,.1);
+}
+.info-table th, .info-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid #ddd2bd;
+  text-align: left;
+  font-size: 15px;
+}
+.info-table th {
+  width: 180px;
+  background: #efe6d4;
+  color: #1f3a5f;
+  font-family: "Noto Serif SC", serif;
+}
+.info-table tr:last-child th, .info-table tr:last-child td { border-bottom: none; }
+
+/* 时间线 */
+.timeline { max-width: 860px; margin: 0 auto; }
+.timeline-item {
+  display: flex;
+  gap: 28px;
+  padding-bottom: 32px;
+  position: relative;
+}
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 78px; top: 8px; bottom: 0;
+  width: 2px; background: #ddd2bd;
+}
+.timeline-item:last-child::before { display: none; }
+.timeline-year {
+  flex: 0 0 80px;
+  font-family: "Noto Serif SC", serif;
+  font-weight: 700;
+  color: #8c2f2f;
+  font-size: 17px;
+  text-align: right;
+}
+.timeline-body {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 20px 24px;
+  box-shadow: 0 4px 14px rgba(60,45,20,.1);
+}
+.timeline-body h3 { font-size: 18px; color: #1f3a5f; margin-bottom: 8px; }
+.timeline-body p { font-size: 14px; color: #554d43; }
+
+/* 步骤路线 */
+.route-list { counter-reset: route; }
+.route-item {
+  counter-increment: route;
+  display: flex;
+  gap: 22px;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 14px rgba(60,45,20,.1);
+}
+.route-item::before {
+  content: counter(route);
+  flex: 0 0 44px; height: 44px;
+  background: #8c2f2f;
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: "Noto Serif SC", serif;
+  font-size: 20px; font-weight: 700;
+}
+.route-item h3 { font-size: 19px; color: #1f3a5f; margin-bottom: 6px; }
+.route-item p { font-size: 14px; color: #554d43; }
+
+/* 页脚 */
+.site-footer {
+  background: #1f3a5f;
+  color: #d6dee8;
+  padding: 44px 0 28px;
+  margin-top: 40px;
+}
+.footer-inner {
+  display: flex;
+  gap: 40px;
+}
+.footer-inner > div { flex: 1 1 0%; }
+.footer-inner > div:first-child { flex: 2 1 0%; }
+.footer-inner h4 { color: #ffffff; font-size: 17px; margin-bottom: 14px; letter-spacing: 1px; }
+.footer-inner p, .footer-inner li { font-size: 14px; color: #e6edf5; }
+.footer-inner ul { list-style: none; }
+.footer-inner li { margin-bottom: 8px; }
+.footer-inner a { color: #e6edf5; }
+.footer-inner a:hover { color: #ffffff; text-decoration: underline; }
+.footer-bottom {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.15);
+  text-align: center;
+  font-size: 13px;
+  color: #c9d6e5;
+}
+
+/* 页面内页小banner */
+.page-banner {
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #ffffff;
+  background: linear-gradient(rgba(20,35,55,.5), rgba(20,35,55,.55)),
+              #1f3a5f center/cover no-repeat;
+}
+.page-banner h1 { font-size: 38px; letter-spacing: 4px; }
+.page-banner p { margin-top: 12px; color: #e8e2d6; letter-spacing: 2px; }
+
+/* 面包屑 */
+.breadcrumb {
+  padding: 18px 0 0;
+  font-size: 14px;
+  color: #554d43;
+}
+.breadcrumb a { color: #1f3a5f; }
+.breadcrumb a:hover { color: #8c2f2f; }
+.breadcrumb span { margin: 0 8px; }
+
+/* 提示框 */
+.note {
+  background: #fbf3e4;
+  border-left: 4px solid #b8893a;
+  padding: 18px 22px;
+  border-radius: 0 8px 8px 0;
+  color: #554d43;
+  font-size: 15px;
+}
+
+/* 官方资料来源 */
+.src {
+  margin-top: 20px;
+  padding: 13px 16px;
+  background: #f6f1e6;
+  border: 1px dashed #cbb98f;
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: #7a7060;
+}
+.src .src-label {
+  font-weight: 700;
+  color: #8a6d3b;
+  margin-right: 4px;
+}
+.src a {
+  color: #2f5d8a;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(47, 93, 138, .35);
+  word-break: break-all;
+  margin-right: 14px;
+}
+.src a:hover { color: #1d456b; border-bottom-color: #1d456b; }
+
+/* ===== 多样化排版组件 ===== */
+
+/* 诗句 / 引言块 */
+.verse-quote {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 30px 24px;
+  position: relative;
+}
+.verse-quote::before,
+.verse-quote::after {
+  content: "“";
+  font-family: "Noto Serif SC", serif;
+  font-size: 56px;
+  color: #b8893a;
+  opacity: .35;
+  line-height: 1;
+}
+.verse-quote::after { content: "”"; }
+.verse-quote p {
+  font-family: "Noto Serif SC", serif;
+  font-size: 22px;
+  color: #1f3a5f;
+  letter-spacing: 2px;
+  margin: 14px 0;
+}
+.verse-quote cite {
+  display: block;
+  font-style: normal;
+  font-size: 14px;
+  color: #554d43;
+  letter-spacing: 1px;
+}
+
+/* 错落图文变体：左图右文 / 右图左文 */
+.media-split {
+  display: flex;
+  gap: 44px;
+  align-items: center;
+}
+.media-split .media-media { flex: 7 1 0%; min-width: 0; }
+.media-split .media-body { flex: 5 1 0%; min-width: 0; }
+.media-split.flip { flex-direction: row-reverse; }
+.media-media {
+  height: 380px;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 14px 34px rgba(60,45,20,.2);
+}
+.media-media img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .6s ease;
+}
+.media-split:hover .media-media img { transform: scale(1.06); }
+.media-media::after {
+  content: "";
+  position: absolute; inset: 0;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 12px;
+  pointer-events: none;
+}
+.media-body h3 {
+  font-size: 26px;
+  color: #1f3a5f;
+  margin-bottom: 18px;
+  padding-left: 16px;
+  border-left: 4px solid #8c2f2f;
+}
+.media-body p { color: #2b2620; margin-bottom: 14px; }
+
+/* 双图并排（大小错落） */
+.image-pair {
+  display: flex;
+  gap: 22px;
+  align-items: stretch;
+}
+.image-pair .pair-img {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(60,45,20,.18);
+  height: 300px;
+  flex: 3 1 0%;
+  min-width: 0;
+}
+.image-pair .pair-img.small { flex: 2 1 0%; height: 220px; margin-top: 40px; }
+.image-pair .pair-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.image-pair .pair-img:hover img { transform: scale(1.06); }
+
+/* 通栏引言横幅（带背景图） */
+.banner-quote {
+  position: relative;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #ffffff;
+  background: linear-gradient(rgba(20,35,55,.55), rgba(20,35,55,.6)),
+              #1f3a5f center/cover no-repeat;
+}
+.banner-quote .bq-inner { position: relative; z-index: 2; max-width: 760px; padding: 0 24px; }
+.banner-quote h3 {
+  font-family: "Noto Serif SC", serif;
+  font-size: 30px;
+  letter-spacing: 3px;
+  margin-bottom: 14px;
+}
+.banner-quote p { color: #eee5d8; letter-spacing: 1px; }
+
+/* 标签云 */
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+.tag-cloud span {
+  padding: 8px 18px;
+  background: #ffffff;
+  border: 1px solid #ddd2bd;
+  border-radius: 24px;
+  font-size: 14px;
+  color: #1f3a5f;
+  transition: all .25s ease;
+}
+.tag-cloud span:hover {
+  background: #8c2f2f;
+  color: #ffffff;
+  border-color: #8c2f2f;
+  transform: translateY(-3px);
+}
+
+/* 特色数字小卡 */
+.feature-num {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+}
+.feature-num .fn-card {
+  flex: 0 0 calc((100% - 52px) / 3);
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 28px 26px;
+  box-shadow: 0 6px 18px rgba(60,45,20,.1);
+  transition: transform .25s ease, box-shadow .25s ease;
+  border-top: 3px solid #b8893a;
+}
+.feature-num .fn-card:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(60,45,20,.18); }
+.feature-num .fn-num {
+  font-family: "Noto Serif SC", serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: #8c2f2f;
+}
+.feature-num h4 { font-size: 18px; color: #1f3a5f; margin: 8px 0; }
+.feature-num p { font-size: 14px; color: #554d43; }
+
+/* ===== 动画细节 ===== */
+@keyframes heroFade {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-inner > * { animation: heroFade .9s ease both; }
+.hero-inner .eyebrow { animation-delay: .1s; }
+.hero-inner h1 { animation-delay: .25s; }
+.hero-inner p { animation-delay: .4s; }
+.hero-inner .hero-btn { animation-delay: .55s; }
+
+@keyframes bannerFade {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-banner > div, .banner-quote .bq-inner { animation: bannerFade .8s ease both; }
+
+.card-img img, .gallery img { transition: transform .5s ease; }
+
+/* 中宽屏降级为单列，避免挤压 */
+@media (max-width: 1100px) {
+  .two-col, .media-split, .image-pair { flex-direction: column; }
+  .media-split.flip { flex-direction: column; }
+  .grid-3 > *, .grid-4 > *, .gallery > figure, .feature-num .fn-card { flex: 0 0 100%; }
+  .image-pair .pair-img, .image-pair .pair-img.small { margin-top: 0; }
+}
+
+/* ============ 游览地图 ============ */
+.map-sub { color: #554d43; font-size: 15px; margin-top: 10px; }
+.map-card {
+  background: #ffffff;
+  border: 1px solid #e4dac6;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 10px 28px rgba(60, 45, 20, .1);
+}
+.map-svg { width: 100%; height: auto; display: block; border-radius: 12px; background: #eef1e4; }
+.map-spot { cursor: pointer; }
+.map-spot .spot-halo {
+  fill: currentColor;
+  opacity: .16;
+  transition: r .25s ease, opacity .25s ease;
+}
+.map-spot .spot-dot {
+  fill: currentColor;
+  stroke: #ffffff;
+  stroke-width: 2.5;
+  transition: r .25s ease, stroke-width .25s ease;
+}
+.map-spot .spot-label {
+  font-size: 15px;
+  font-weight: 700;
+  fill: #1f3a5f;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+/* 只改半径与描边，圆心 cx/cy 固定，避免 scale 原点异常导致标点与点击热区偏移 */
+.map-spot:hover .spot-dot,
+.map-spot:focus .spot-dot { r: 10; stroke-width: 3.5; }
+.map-spot:hover .spot-halo,
+.map-spot:focus .spot-halo { r: 24; opacity: .3; }
+.map-spot:focus { outline: none; }
+.map-spot:focus .spot-dot { stroke: #b8893a; }
+.spot-history { color: #1f3a5f; }
+.spot-food { color: #8c2f2f; }
+.spot-mazu { color: #b8893a; }
+.spot-sea { color: #3d7a99; }
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 16px;
+  font-size: 13.5px;
+  color: #554d43;
+}
+.map-legend span { display: inline-flex; align-items: center; }
+.map-legend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; margin-right: 7px; }
+.map-tip { text-align: center; color: #7a7064; font-size: 13px; margin: 12px 0 0; }
+
+/* ============ 分景点交通选项卡 ============ */
+.dest-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.dest-tab {
+  padding: 10px 22px;
+  border: 1px solid #d3c7b0;
+  background: #ffffff;
+  color: #1f3a5f;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.dest-tab:hover { border-color: #b8893a; transform: translateY(-2px); }
+.dest-tab.active {
+  background: #1f3a5f;
+  border-color: #1f3a5f;
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(31, 58, 95, .28);
+}
+.dest-desc { text-align: center; color: #554d43; font-size: 14.5px; margin: 0 0 24px; }
+.transport-card {
+  background: #ffffff;
+  border: 1px solid #e4dac6;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(60, 45, 20, .1);
+  overflow: hidden;
+}
+.mode-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 14px 18px 0;
+  background: #fbf7ee;
+  border-bottom: 1px solid #e6dcc8;
+  overflow-x: auto;
+}
+.mode-tab {
+  flex: 0 0 auto;
+  padding: 12px 24px;
+  border: none;
+  background: transparent;
+  color: #554d43;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  transition: color .2s ease, border-color .2s ease;
+}
+.mode-tab:hover { color: #8c2f2f; }
+.mode-tab.active { color: #8c2f2f; border-bottom-color: #8c2f2f; }
+.mode-panel { padding: 28px 32px 32px; display: none; }
+.mode-panel.active { display: block; animation: panelIn .35s ease; }
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.mode-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #efe6d4;
+  color: #1f3a5f;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+.t-steps { list-style: none; counter-reset: tstep; margin: 0 0 20px; padding: 0; }
+.t-steps li {
+  counter-increment: tstep;
+  position: relative;
+  padding: 0 0 18px 44px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #2b2620;
+}
+.t-steps li:last-child { padding-bottom: 4px; }
+.t-steps li::before {
+  content: counter(tstep);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #1f3a5f;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.t-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 32px;
+  bottom: 2px;
+  width: 2px;
+  background: #e0d5bf;
+}
+.t-tip {
+  background: #fbf3e2;
+  border-left: 4px solid #b8893a;
+  border-radius: 0 10px 10px 0;
+  padding: 15px 18px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #554d43;
+}
+.t-tip b { color: #8c2f2f; }
+.transport-note { text-align: center; font-size: 13px; color: #7a7064; margin: 20px 0 0; line-height: 1.7; }
+
+@media (max-width: 1100px) {
+  .mode-panel { padding: 22px 20px 26px; }
+  .dest-tab { padding: 9px 18px; font-size: 14px; }
+  .mode-tab { padding: 11px 18px; font-size: 14px; }
+}
+
+/* ===== 景区周边住宿推荐 ===== */
+.stay-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+  gap: 20px;
+  margin-top: 26px;
+}
+.stay-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid #e7ddc9;
+  border-radius: 16px;
+  padding: 22px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.stay-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 34px -18px rgba(31, 58, 95, .38);
+  border-color: #d3b985;
+}
+.stay-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.stay-name {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f3a5f;
+  line-height: 1.4;
+  margin: 0;
+}
+.stay-type {
+  flex: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: #8a6420;
+  background: #f7ecd4;
+  border: 1px solid #e6d2a4;
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+.stay-loc {
+  font-size: 13.5px;
+  color: #6b6256;
+  line-height: 1.6;
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+}
+.stay-loc::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: #b8893a;
+}
+.stay-price {
+  font-size: 15px;
+  font-weight: 700;
+  color: #8c2f2f;
+  line-height: 1.4;
+}
+.stay-price .unit {
+  font-size: 12px;
+  font-weight: 400;
+  color: #9a9083;
+  margin-left: 4px;
+}
+.stay-price.free { color: #3d7a5f; }
+.stay-note {
+  font-size: 13.5px;
+  color: #4d463c;
+  line-height: 1.7;
+  margin: 0;
+}
+.stay-fit {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed #e3d8c2;
+  font-size: 12.5px;
+  color: #8a7d6b;
+}
+.stay-fit b { color: #1f3a5f; font-weight: 600; }
+.stay-note-bar {
+  margin-top: 22px;
+  background: #fbf3e2;
+  border-left: 4px solid #b8893a;
+  border-radius: 0 10px 10px 0;
+  padding: 14px 18px;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #554d43;
+}
+.stay-note-bar b { color: #8c2f2f; }
+@media (max-width: 600px) {
+  .stay-grid { grid-template-columns: 1fr; gap: 16px; }
+  .stay-card { padding: 18px; }
+}
+
+/* ===== 首页开屏动画（电脑端 / 手机端共用） ===== */
+.landing {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #16293f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+}
+.landing.play { opacity: 1; transition: opacity .3s ease; }
+.landing.done { opacity: 0; transition: opacity .55s ease; }
+.landing-inner { text-align: center; color: #ffffff; padding: 0 24px; }
+
+.landing-seal {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 26px;
+  background: #8c2f2f;
+  border: 2px solid #b8893a;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Noto Serif SC", serif;
+  font-weight: 700;
+  font-size: 38px;
+  color: #ffffff;
+}
+.landing.play .landing-seal { animation: sealIn .7s cubic-bezier(.22,.61,.36,1) .15s forwards; }
+
+.landing-title {
+  font-family: "Noto Serif SC", serif;
+  font-size: 25px;
+  letter-spacing: 4px;
+}
+.landing.play .landing-title { animation: fadeUp .7s ease .6s forwards; }
+
+.landing-sub {
+  margin-top: 12px;
+  color: #c9d4e2;
+  letter-spacing: 2px;
+  font-size: 14px;
+}
+.landing.play .landing-sub { animation: fadeUp .7s ease .9s forwards; }
+
+@keyframes sealIn {
+  from { transform: scale(0) rotate(-30deg); opacity: 0; }
+  to { transform: scale(1) rotate(0); opacity: 1; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ===== 一套响应式：汉堡按钮 / 抽屉导航 / 遮罩（电脑端默认隐藏，窄屏启用） ===== */
+.m-menu-btn {
+  display: none;
+  width: 40px;
+  height: 40px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+.m-menu-btn span {
+  display: block;
+  height: 2px;
+  width: 24px;
+  background: #ffffff;
+  border-radius: 2px;
+  transition: transform .3s ease, opacity .3s ease;
+}
+body.drawer-open .m-menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+body.drawer-open .m-menu-btn span:nth-child(2) { opacity: 0; }
+body.drawer-open .m-menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.m-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 20, 35, .45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+  z-index: 110;
+}
+body.drawer-open .m-mask { opacity: 1; pointer-events: auto; }
+
+/* ---------- 窄屏（手机 / 平板 ≤768px） ---------- */
+@media (max-width: 768px) {
+  body { min-width: 0; overflow-x: hidden; }
+  html, body { max-width: 100%; }
+
+  .container { max-width: 90%; }
+  .nav-inner { height: 64px; gap: 12px; }
+  .brand-seal { height: 36px; padding: 0 9px; font-size: 13px; letter-spacing: 0; }
+  .brand-text .zh { font-size: 17px; letter-spacing: 1px; }
+  .brand-text .en { font-size: 10px; }
+
+  .m-menu-btn { display: flex; }
+
+  /* 横向菜单 → 右侧滑抽屉 */
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 280px;
+    max-width: 80vw;
+    flex-direction: column;
+    gap: 0;
+    background: #1f3a5f;
+    box-shadow: -6px 0 24px rgba(0, 0, 0, .3);
+    transform: translateX(100%);
+    transition: transform .32s ease;
+    z-index: 120;
+    padding: 22px 0 30px;
+    overflow-y: auto;
+  }
+  body.drawer-open .nav-menu { transform: translateX(0); }
+  .nav-menu a {
+    border-radius: 0;
+    padding: 14px 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+  }
+  .nav-menu a::after { display: none; }
+  .nav-menu a:hover { transform: none; }
+
+  .hero { height: 380px; }
+  .hero .eyebrow { font-size: 14px; letter-spacing: 4px; }
+  .hero h1 { font-size: 30px; letter-spacing: 3px; }
+  .hero p { font-size: 15px; max-width: 92%; }
+
+  .section { padding: 44px 0; }
+  .section-head { margin-bottom: 28px; }
+  .section-head h2 { font-size: 26px; letter-spacing: 2px; }
+  .lead { font-size: 15px; }
+
+  .two-col, .media-split, .image-pair { flex-direction: column; }
+  .col-img { height: 240px; }
+  .grid-3 > *, .grid-4 > *, .gallery > figure, .feature-num .fn-card { flex: 0 0 100%; }
+
+  .stats { flex-wrap: wrap; gap: 14px; }
+  .stats > .stat { flex: 1 1 42%; }
+
+  .info-table { font-size: 13px; }
+  .info-table th, .info-table td { padding: 10px 12px; }
+  .info-table th { width: 120px; }
+
+  .dest-tabs, .mode-tabs { flex-wrap: wrap; }
+
+  .page-banner h1 { font-size: 28px; letter-spacing: 2px; }
+  .page-banner p { font-size: 14px; }
+
+  .footer-inner { flex-direction: column; gap: 22px; }
+  .tag-cloud span { font-size: 13px; padding: 6px 12px; }
+}
+
+/* ---------- 超小屏（≤480px） ---------- */
+@media (max-width: 480px) {
+  .hero h1 { font-size: 26px; }
+  .stats > .stat { flex: 1 1 100%; }
+  .section-head h2 { font-size: 23px; }
+  .stay-grid { grid-template-columns: 1fr; }
+}
+
+/* ============ 吴航影像展 · 展厅画廊 ============ */
+.ex-hall {
+  margin-bottom: 60px;
+  scroll-margin-top: 88px;
+}
+.ex-hall-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #d8c7a3;
+}
+.ex-hall-no {
+  font-family: "Noto Serif SC", serif;
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1;
+  color: #b8893a;
+  letter-spacing: 1px;
+}
+.ex-hall-titles h3 {
+  font-size: 26px;
+  color: #3a2a1a;
+  margin: 2px 0 8px;
+  font-weight: 700;
+}
+.ex-hall-titles p {
+  color: #6b5d48;
+  font-size: 14.5px;
+  line-height: 1.8;
+  margin: 0;
+  max-width: 820px;
+}
+
+.ex-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+.ex-item {
+  background: #fff;
+  border: 1px solid #e6dcc8;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(60, 45, 20, .08);
+  transition: transform .32s ease, box-shadow .32s ease;
+  margin: 0;
+}
+.ex-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 38px rgba(60, 45, 20, .18);
+}
+.ex-item .ex-img {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e9e0cf;
+}
+.ex-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .55s ease;
+}
+.ex-item:hover img { transform: scale(1.06); }
+.ex-item figcaption { padding: 16px 18px 18px; }
+.ex-item h4 {
+  font-size: 17px;
+  color: #5a2b2b;
+  margin: 0 0 8px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.ex-item p {
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: #55504a;
+  margin: 0 0 12px;
+}
+.ex-src {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #8a7a5e;
+  border-top: 1px dashed #e0d4bd;
+  padding-top: 10px;
+}
+.ex-src .ex-src-label { color: #a08d6a; }
+.ex-src a {
+  color: #8c2f2f;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(140, 47, 47, .35);
+  word-break: break-all;
+}
+.ex-src a:hover { color: #b04040; border-bottom-color: #b04040; }
+
+@media (max-width: 992px) {
+  .ex-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+}
+@media (max-width: 640px) {
+  .ex-hall { scroll-margin-top: 80px; }
+  .ex-hall-head { gap: 14px; }
+  .ex-hall-no { font-size: 32px; }
+  .ex-hall-titles h3 { font-size: 21px; }
+  .ex-grid { grid-template-columns: 1fr; gap: 18px; }
+}
+
+/* ===== 单文件 hash 路由视图（移动端适配补丁） ===== */
+.view { display: none; }
+.view.active { display: block; }
+.view img { max-width: 100%; }
+@media (max-width: 768px) {
+  /* 抽屉菜单在 header 层叠上下文内，提升 header 层级并压低遮罩，避免菜单被遮罩盖住 */
+  .site-header { z-index: 120; }
+  .m-mask { z-index: 90; }
+  .info-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .info-table th, .info-table td { white-space: normal; }
+  .nav-menu a { min-height: 44px; display: flex; align-items: center; }
+  .map-card { padding: 12px; }
+
+  /* ===== 浏览图排版优化：图片容器改按比例，避免固定高度裁切 / 留白 ===== */
+  .card-img { height: auto; aspect-ratio: 16 / 10; }
+  .col-img { height: auto; aspect-ratio: 16 / 11; }
+  .media-media { height: auto; aspect-ratio: 16 / 10; }
+  .image-pair .pair-img,
+  .image-pair .pair-img.small { height: auto; aspect-ratio: 16 / 10; margin-top: 0; }
+  .gallery img { height: auto; aspect-ratio: 4 / 3; }
+  .gallery figure + figure { margin-top: 4px; }
+
+  /* 展览图：单列卡片，标题与说明加大留白 */
+  .ex-grid { grid-template-columns: 1fr; gap: 16px; }
+  .ex-hall { margin-bottom: 40px; }
+  .ex-hall-head { gap: 12px; margin-bottom: 18px; padding-bottom: 13px; }
+  .ex-hall-no { font-size: 30px; }
+  .ex-hall-titles h3 { font-size: 20px; margin: 0 0 6px; }
+  .ex-hall-titles p { font-size: 13px; line-height: 1.75; }
+  .ex-item .ex-img { aspect-ratio: 16 / 10; }
+  .ex-item figcaption { padding: 13px 15px 15px; }
+  .ex-item h4 { font-size: 16px; }
+  .ex-item p { font-size: 13px; line-height: 1.75; }
+  .ex-src { font-size: 11.5px; padding-top: 9px; }
+}
+
+  </style>
+</head>
+<body>
+<header class="site-header">
+    <div class="container nav-inner">
+      <a href="#/exhibition" class="brand">
+        <span class="brand-seal">展览图</span>
+        <span class="brand-text">
+          <span class="zh">吴航古城</span><br>
+          <span class="en">WUHANG · CHANGLE TOURISM</span>
+        </span>
+      </a>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="#/home" class="active">首页</a></li>
+          <li><a href="#/history">历史渊源</a></li>
+          <li><a href="#/xianying">显应宫</a></li>
+          <li><a href="#/mazu">妈祖文化</a></li>
+          <li><a href="#/sights">名胜古迹</a></li>
+          <li><a href="#/wetland">滨海风光</a></li>
+          <li><a href="#/food">风味美食</a></li>
+          <li><a href="#/guide">游览指南</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+<div class="view" data-view="home">
+<!-- ===== 顶部导航 ===== -->
+  
+
+  <!-- ===== 首屏 Banner ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">福州 · 长乐 · 吴航</div>
+      <h1>千年吴航 海丝福地</h1>
+      <p>枕山襟海，舟航通天下。这里是郑和七下西洋的候风开洋之地，也是妈祖信俗与闽都海洋文化源远流长的滨海古城。</p>
+      <a href="#/history" class="hero-btn">走进吴航</a>
+    </div>
+  </section>
+
+  <!-- ===== 城市概览 ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">ABOUT WUHANG</div>
+        <h2>吴航概览</h2>
+        <div class="divider"></div>
+      </div>
+      <p class="lead">
+        吴航地处福州长乐城区，枕山襟水、交通便利，自古便是海上丝绸之路的重要节点。吴航古城文脉绵延千载，
+        既有显应宫、圣寿宝塔等国保古迹，也有和平街明清府第群落；滨海之上，闽江河口湿地记录鸟类已超过350种，万鸟翔集，
+        山、海、城、寺、街在此交融，勾勒出一幅温润厚重的东海画卷。
+      </p>
+      <div class="src">
+        <span class="src-label">主要资料来源（各景点详细出处见对应页面）：</span>
+        <a href="https://www.fzcl.gov.cn/xjwz/ztzl/clly/jdjs/201708/t20170807_1533293.htm" target="_blank" rel="noopener">长乐区政府·显应宫</a>
+        <a href="https://www.fzcl.gov.cn/xjwz/zjcl/rwls/202005/t20200525_3287242.htm" target="_blank" rel="noopener">长乐区政府·圣寿宝塔与郑和碑</a>
+        <a href="https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/sdjj/wvjj/202507/t20250715_6967217.htm" target="_blank" rel="noopener">福建省政府·和平街</a>
+        <a href="http://lyj.fj.gov.cn/bmsjk/sdgy/202012/t20201210_5479469.htm" target="_blank" rel="noopener">福建省林业局·闽江河口湿地</a>
+        <a href="https://www.ihchina.cn/Article/Index/detail?id=11811" target="_blank" rel="noopener">中国非遗网·妈祖信俗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 诗句引言 -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="verse-quote">
+        <p>千年吴航枕山海，一塔凌霄望远洋；古宫香火迎潮起，湿地群鸟带霞归。</p>
+        <cite>—— 长乐吴航文旅宣传</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 亮点卡片 ===== -->
+  <section class="section" style="background:#efe6d4;">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">SITE NAVIGATION</div>
+        <h2>全站导览 · 随时切换</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="grid-4">
+        <a href="#/history" class="card">
+          <div class="card-img"><img src="assets/zhenghe-1.jpg" alt="郑和雕像"></div>
+          <div class="card-body">
+            <span class="tag">千年古城</span>
+            <h3>历史渊源</h3>
+            <p>枕山襟水千年邑，郑和船队累驻太平港、伺风开洋，回望六百年海丝远航往事。</p>
+          </div>
+        </a>
+        <a href="#/xianying" class="card">
+          <div class="card-img"><img src="assets/xianying-1.jpg" alt="显应宫遗址"></div>
+          <div class="card-body">
+            <span class="tag">国保单位 · 3A景区</span>
+            <h3>显应宫</h3>
+            <p>始建于宋绍兴八年，俗称妈祖庙，地下古宫出土五十余尊泥塑群像，彩蝶群舞被誉为“蝴蝶宫”。</p>
+          </div>
+        </a>
+        <a href="#/mazu" class="card">
+          <div class="card-img"><img src="assets/mazu-1.jpg" alt="妈祖神像"></div>
+          <div class="card-body">
+            <span class="tag">海神信仰</span>
+            <h3>妈祖文化</h3>
+            <p>妈祖信俗是中国首个信俗类世界非遗，显应宫妈祖神龛与巡海大臣同殿并祀，见证长乐耕海牧渔、祈风求安的海洋信仰。</p>
+          </div>
+        </a>
+        <a href="#/sights" class="card">
+          <div class="card-img"><img src="assets/pagoda-1.jpg" alt="圣寿宝塔"></div>
+          <div class="card-body">
+            <span class="tag">海丝史迹</span>
+            <h3>名胜古迹</h3>
+            <p>圣寿宝塔、和平历史文化街区、郑和公园与《天妃灵应之记》碑，串起吴航千年文脉。</p>
+          </div>
+        </a>
+        <a href="#/wetland" class="card">
+          <div class="card-img"><img src="assets/wetland-1.jpg" alt="闽江河口湿地"></div>
+          <div class="card-body">
+            <span class="tag">国际重要湿地</span>
+            <h3>滨海风光</h3>
+            <p>闽江河口国家湿地公园，江海交汇、万鸟翔集，是东亚—澳大利西亚候鸟迁徙的重要驿站。</p>
+          </div>
+        </a>
+        <a href="#/food" class="card">
+          <div class="card-img"><img src="assets/food-1.jpg" alt="长乐鱼丸"></div>
+          <div class="card-body">
+            <span class="tag">地道风味</span>
+            <h3>风味美食</h3>
+            <p>手打包心鳗鱼丸爽滑弹牙，时令海鲜鲜甜本味，一口尝得山海馈赠的长乐老味道。</p>
+          </div>
+        </a>
+        <a href="#/guide" class="card">
+          <div class="card-img"><img src="assets/street-1.jpg" alt="和平街牌坊"></div>
+          <div class="card-body">
+            <span class="tag">出行贴士</span>
+            <h3>游览指南</h3>
+            <p>交通方式、一日与两日推荐路线、最佳季节与文明游览提示，助你畅游吴航古城。</p>
+          </div>
+        </a>
+        <a href="#/home" class="card">
+          <div class="card-img"><img src="assets/street-2.jpg" alt="和平街全景"></div>
+          <div class="card-body">
+            <span class="tag">返回主页</span>
+            <h3>吴航古城</h3>
+            <p>千年吴航，海丝福地。从南山塔影到河口湿地，品读山海城寺街交融的东海画卷。</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 数据条 ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="stats">
+        <div class="stat"><div class="num">880+</div><div class="label">显应宫历史（年）</div></div>
+        <div class="stat"><div class="num">27.4m</div><div class="label">圣寿宝塔高度</div></div>
+        <div class="stat"><div class="num">170+</div><div class="label">和平街明清府第（座）</div></div>
+        <div class="stat"><div class="num">5万+</div><div class="label">湿地越冬水鸟（只）</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 推荐线路预览 ===== -->
+  <section class="section" style="background:#efe6d4;">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">ROUTE</div>
+        <h2>一日游推荐</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="route-list">
+        <div class="route-item">
+          <div>
+            <h3>上午 · 古城访古</h3>
+            <p>游览和平街历史文化街区，漫步明清府第与青石板巷，探访陈氏民居、司马第（吴航老城博物馆）等古厝。</p>
+          </div>
+        </div>
+        <div class="route-item">
+          <div>
+            <h3>午后 · 南山寻迹</h3>
+            <p>登南山探访圣寿宝塔，参观郑和史迹陈列馆，观摩《天妃灵应之记》碑，回望六百年远航往事。</p>
+          </div>
+        </div>
+        <div class="route-item">
+          <div>
+            <h3>傍晚 · 滨海观鸟</h3>
+            <p>前往闽江河口国家湿地公园，沿栈道穿行滩涂芦苇，看群鸟掠浪、落日熔金，结束一日行程。</p>
+          </div>
+        </div>
+      </div>
+      <p style="text-align:center; margin-top:30px;">
+        <a href="#/guide" class="hero-btn">查看完整游览指南</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 通栏引言横幅 -->
+  <section class="banner-quote" style="background-image:linear-gradient(rgba(20,35,55,.55),rgba(20,35,55,.6)),url('assets/wetland-2.jpg');">
+    <div class="bq-inner">
+      <h3>海丝福地 · 长乐吴航</h3>
+      <p>从南山塔影到和平街巷，从古宫香火到湿地鸟鸣，一座向海而生的古城，静候与你相逢。</p>
+    </div>
+  </section>
+
+  <!-- ===== 页脚 ===== -->
+</div>
+<div class="view" data-view="history">
+<section class="page-banner" style="background-image:linear-gradient(rgba(20,35,55,.5),rgba(20,35,55,.55)),url('assets/zhenghe-1.jpg');">
+    <div>
+      <h1>历史渊源</h1>
+      <p>枕山襟水千年邑 · 伺风开洋太平港</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="breadcrumb"><a href="#/home">首页</a><span>/</span>历史渊源</div>
+  </div>
+
+  <!-- 古城概述 -->
+  <section class="section">
+    <div class="container two-col">
+      <div class="col-text">
+        <h3>千年吴航，舟航之城</h3>
+        <p>据福建省文物局与福州史志网资料，长乐自古“枕山襟水，交通便利”，通达的水陆交通孕育了千年繁华。和平街自南朝已成集市，唐末随王审知入闽的望族在此定居生息，迄今已有一千五百多年历史，是长乐最古老的街市之一；街区形成“五街十巷”的鱼骨状布局，较为完整地展示了唐宋以来、尤其是明清时期闽东地区的街市格局。</p>
+        <p>长乐依山面海，先民世代耕海牧渔，妈祖信仰、海丝文化与侨乡文化在此交融积淀，留下了塔、碑、宫、街等丰厚的历史遗存。</p>
+        <div class="src">
+          <span class="src-label">资料来源：</span>
+          <a href="http://wwj.wlt.fujian.gov.cn/xwzx/wbyw/202309/t20230901_6248106.htm" target="_blank" rel="noopener">福建省文物局·长乐和平街</a>
+          <a href="http://fz.fjdsfzw.org.cn/wap/2023-08-29/content_129518.html" target="_blank" rel="noopener">福州史志网·长乐和平街</a>
+        </div>
+      </div>
+      <div class="col-img"><img src="assets/street-1.jpg" alt="和平街司马第牌坊"></div>
+    </div>
+  </section>
+
+  <!-- 郑和下西洋 -->
+  <section class="section" style="background:#efe6d4;">
+    <div class="container two-col reverse">
+      <div class="col-text">
+        <h3>郑和七下西洋，累驻太平港</h3>
+        <p>据福州史志网转载《长乐县志》记载，太平港旧名马江，在县西半里许，明永乐七年（1409年）内侍郑和使西洋，海舟皆泊于此，故改今名。太平港呈葫芦状、四面环山，江面宽阔、水深可泊巨舟，是天然避风良港。</p>
+        <p>1405年至1433年，郑和七下西洋在进入太平洋之前，船队均驻泊长乐太平港，等候东北季风到来再开洋出海。据长乐新闻网报道，船队规模最大时达两百余艘、人员两万余人，驻泊时间短则两个月、长则十个月；招募水手、修造船舶、祭祀海神，都在这段候风期内完成。驻泊期间，郑和多次修葺南山圣寿宝塔；第七次远航前，又在长乐候风时刻立《天妃灵应之记》碑，碑文1177字，是研究明代海外交通史与中外交往史的重要实物。长乐因此被称为郑和七下西洋的舟师驻泊基地和开洋起点。</p>
+        <div class="src">
+          <span class="src-label">资料来源：</span>
+          <a href="http://fz.fjdsfzw.org.cn/wap/2023-05-24/content_125603.html" target="_blank" rel="noopener">福州史志网·长乐太平港：郑和下西洋舟师驻泊地</a>
+          <a href="http://wwj.wlt.fujian.gov.cn/xwzx/mtgz/202407/t20240715_6483824.htm" target="_blank" rel="noopener">福建省文物局·郑和下西洋，为何从福建开洋</a>
+          <a href="https://www.fzcl.gov.cn/xjwz/zjcl/rwls/202208/t20220818_4419025.htm" target="_blank" rel="noopener">福州市长乐区人民政府·郑和七下西洋中的长乐印记</a>
+        </div>
+      </div>
+      <div class="col-img"><img src="assets/zhenghe-2.jpg" alt="天妃灵应之记碑"></div>
+    </div>
+  </section>
+
+  <!-- 历史时间线 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">TIMELINE</div>
+        <h2>吴航大事年表</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">1096年</div>
+          <div class="timeline-body">
+            <h3>始建圣寿宝塔</h3>
+            <p>邑人林昂舍钱，法涧寺僧景休募众缘建造，于政和七年（1117年）竣工，屹立南山之巅。</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1138年</div>
+          <div class="timeline-body">
+            <h3>显应宫落成</h3>
+            <p>显应宫始建于宋绍兴八年，坐北朝南、面临大海，三进土木石结构，后殿曾辟为“凤岐书院”，历来香火旺盛。</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1431年</div>
+          <div class="timeline-body">
+            <h3>立《天妃灵应之记》碑</h3>
+            <p>明宣德六年，郑和第七次出使西洋前，在长乐候风时刻立此碑，记述七下西洋经历，碑文“余由舟师累驻于斯，伺风开洋”。</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1930年</div>
+          <div class="timeline-body">
+            <h3>郑和碑重见天日</h3>
+            <p>农民在南山天妃宫遗址挖土时发现《天妃灵应之记》碑；1935年县长王伯秋据县署档案寻回并摹拓寄赠海内外学者，后经郑鹤声等考证推介，成为研究郑和下西洋的关键实物。</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1992年</div>
+          <div class="timeline-body">
+            <h3>显应宫遗址出土</h3>
+            <p>6月22日，当地村民挖基建房时发现泥塑神像，埋没地下约十米深的显应宫遗址重见天日，出土神像五十余尊及陶瓷、古币等文物。</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2006年</div>
+          <div class="timeline-body">
+            <h3>列入全国重点文物保护单位</h3>
+            <p>显应宫泥塑、圣寿宝塔先后被国务院公布为全国重点文物保护单位。</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2007年</div>
+          <div class="timeline-body">
+            <h3>获评国家3A级旅游景区</h3>
+            <p>显应宫被评为国家3A级旅游景区，成为长乐海洋文化与海丝文化展示的重要窗口。</p>
+          </div>
+        </div>
+      </div>
+      <div class="src">
+        <span class="src-label">年表资料来源：</span>
+        <a href="https://www.fzcl.gov.cn/xjwz/ztzl/clly/jdjs/201708/t20170807_1533293.htm" target="_blank" rel="noopener">长乐区人民政府·显应宫</a>
+        <a href="https://www.fzcl.gov.cn/xjwz/zjcl/rwls/202005/t20200525_3287242.htm" target="_blank" rel="noopener">长乐区人民政府·圣寿宝塔</a>
+        <a href="http://zygh.fuzhou.gov.cn/zwgk/ztzl/fzcssx/202203/t20220314_4325159.htm" target="_blank" rel="noopener">福州市自然资源和规划局·圣寿宝塔</a>
+        <a href="http://fz.fjdsfzw.org.cn/wap/2023-06-26/content_126800.html" target="_blank" rel="noopener">福州史志网·郑和碑的发现与迁移</a>
+        <a href="https://www.clnews.com.cn/html/15/2014-08-26/08245935171.shtml" target="_blank" rel="noopener">长乐新闻网·太平港与郑和船队规模</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 历史特色数字 -->
+  <section class="section">
+    <div class="container">
+      <div class="feature-num">
+        <div class="fn-card">
+          <div class="fn-num">千年</div>
+          <h4>吴航古邑</h4>
+          <p>自唐宋街市兴起，坊巷相连，山水相映，老城肌理与生活场景延续至今。</p>
+        </div>
+        <div class="fn-card">
+          <div class="fn-num">七下西洋</div>
+          <h4>海丝节点</h4>
+          <p>郑和船队累驻太平港、伺风开洋，留下宝塔、石碑与远航记忆。</p>
+        </div>
+        <div class="fn-card">
+          <div class="fn-num">多处</div>
+          <h4>国保遗存</h4>
+          <p>显应宫泥塑、圣寿宝塔先后列入全国重点文物保护单位，文脉可鉴。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="view" data-view="xianying">
+<section class="page-banner" style="background-image:linear-gradient(rgba(20,35,55,.5),rgba(20,35,55,.55)),url('assets/xianying-2.jpg');">
+    <div>
+      <h1>显应宫</h1>
+      <p>彩蝶群舞的宫殿 · 海洋文化的璀璨明珠</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="breadcrumb"><a href="#/home">首页</a><span>/</span>显应宫</div>
+  </div>
+
+  <!-- 简介 -->
+  <section class="section">
+    <div class="container two-col">
+      <div class="col-text">
+        <h3>闽海名宫，千年香火</h3>
+        <p>显应宫的故事，要从一次意外说起。它坐落在长乐漳港仙岐海滨，始建于宋绍兴八年（1138年）；明弘治三年（1490年），后殿曾被辟为“凤岐书院”。约在清光绪年间，一场巨大的自然灾害把整座宫庙埋入地下。直到1992年6月22日，村民挖基建房，才偶然挖开这层尘封的历史，古宫遗址整体出土。</p>
+        <p>百余年的掩埋，没有让色彩完全褪去。出土的五十余尊神像依旧彩绘鲜亮、神态如生，一批陶瓷器皿也大体完好。重建后的显应宫分地面新宫与地下古宫两部分，刻意保留原遗址的旧标高，神像、柱础、神龛仍按当年的位置安放。笔者以为，这种不轻易挪动的保护，比单纯的复原更能让人触摸到时间的层次。如今，这里是全国重点文物保护单位、国家AAA级旅游景区。</p>
+        <div class="src">
+          <span class="src-label">资料来源：</span>
+          <a href="https://www.fzcl.gov.cn/xjwz/ztzl/clly/jdjs/201708/t20170807_1533293.htm" target="_blank" rel="noopener">福州市长乐区人民政府·长乐显应宫（景点介绍）</a>
+          <a href="http://www.fzcl.gov.cn/xjwz/zjcl/rwls/202308/t20230807_4650686.htm" target="_blank" rel="noopener">图片来源：福州市长乐区人民政府·探秘显应宫（遗址）</a>
+        </div>
+      </div>
+      <div class="col-img"><img src="assets/xianying-1.jpg" alt="显应宫遗址发掘现场"></div>
+    </div>
+  </section>
+
+  <!-- 地下古宫 -->
+  <section class="section" style="background:#efe6d4;">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">UNDERGROUND PALACE</div>
+        <h2>地下古宫与泥塑群像</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="two-col">
+        <div class="col-img"><img src="assets/xianying-3.jpg" alt="显应宫出土泥塑群像"></div>
+        <div class="col-text">
+          <h3>出土神像，神态逼真</h3>
+          <p>地宫南北走向，长26.4米、宽13.2米。夯土与石砌围墙之内，是两进格局、进深五柱的空间。泥彩塑仍按当年的祀奉次序排列，左边妈祖，右边“巡海大臣”，一左一右，像两位守在海边的旧友。出土的也不止神像。据福州市政府公布，现场还清理出二十多件陶瓷祀器、铜钱、重修碑刻与匾额，以及部分断垣、柱础。</p>
+          <p>考古共出土神像五十余尊，其中44尊可修复。这是福建省迄今发掘数量最多、年代最远、艺术价值最高的泥彩塑群之一。最引人注目的，是前殿右侧那组“巡海大臣”：居中者头戴嵌金三山帽，身着蟒龙袍，腰系玲珑白玉带，脚穿文武皂朝靴；七尊神像中六尊着明代宦官服饰，另有一尊番人形象。故宫博物院的研究曾据此推断，居中主像就是郑和，并称其为迄今国内首次发现、造像时间最早的郑和塑像。不过，这一结论并非定论。福州史志网刊载的另一种考证认为，“巡海大臣”或许是被清廷封为“镇海王”的陈文龙。笔者倾向于把它看作一个仍在讨论的问题：身份可以存疑，这尊像与妈祖同殿并祀的事实却确凿，而这本身就是显应宫海洋文化最耐人寻味的注脚。</p>
+          <div class="src">
+            <span class="src-label">资料来源：</span>
+            <a href="http://www.fzcl.gov.cn/xjwz/zjcl/rwls/202308/t20230807_4650686.htm" target="_blank" rel="noopener">福州市长乐区人民政府·探秘显应宫（图片来源：泥塑群像、宫内大殿）</a>
+            <a href="https://www.fuzhou.gov.cn/zgfzzt/zjrc/mdfc/lswh/201103/t20110315_129355.htm" target="_blank" rel="noopener">福州市人民政府·闽江潮头说郑和（巡海大臣服饰）</a>
+            <a href="https://www.dpm.org.cn/Uploads/pdf/4796/T00013_00.pdf" target="_blank" rel="noopener">故宫博物院·明代郑和的塑像——福建长乐显应宫出土彩塑再探</a>
+            <a href="http://fz.fjdsfzw.org.cn/wap/2020-12-14/content_98764.html" target="_blank" rel="noopener">福州史志网·明清“官船拜尚书”（陈文龙说）</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 蝴蝶宫奇观 -->
+  <section class="section">
+    <div class="container">
+      <div class="note">
+        <strong>“蝴蝶宫”奇观：</strong>据长乐区人民政府景点介绍，古宫重光后传闻祥瑞频现，千百只彩蝶、蚱蜢、青蛙循声而来，绕着神像流连，也不怕游人，“蝴蝶宫”的名号由此一时鹊起。如今大王殿左侧壁上，仍保留着出土时飞临的彩蝶标本。
+        <div class="src" style="margin-top:12px;">
+          <span class="src-label">资料来源：</span>
+          <a href="https://www.fzcl.gov.cn/xjwz/ztzl/clly/jdjs/201708/t20170807_1533293.htm" target="_blank" rel="noopener">福州市长乐区人民政府·长乐显应宫</a>
+          <a href="https://www.mzmz.org.cn/jngmjj.html?newsid=2859283" target="_blank" rel="noopener">湄洲妈祖祖庙·沙丘中出土的妈祖像（彩蝶标本）</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 信息表 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">VISIT INFO</div>
+        <h2>景区信息</h2>
+        <div class="divider"></div>
+      </div>
+      <table class="info-table">
+        <tr><th>景区名称</th><td>显应宫（天妃宫 · 妈祖庙 · 大王宫）</td></tr>
+        <tr><th>所在位置</th><td>福州市长乐区漳港街道仙岐村</td></tr>
+        <tr><th>始建年代</th><td>宋绍兴八年（公元1138年）</td></tr>
+        <tr><th>建筑结构</th><td>三进，土木石结构，坐北朝南，面临大海</td></tr>
+        <tr><th>文物级别</th><td>全国重点文物保护单位（显应宫泥塑，2006年公布）</td></tr>
+        <tr><th>景区等级</th><td>国家AAA级旅游景区（2007年评定）</td></tr>
+        <tr><th>核心看点</th><td>地下古宫、妈祖与巡海大臣泥塑群像、彩蝶群舞奇观、放生池与钟鼓楼</td></tr>
+      </table>
+    </div>
+  </section>
+</div>
+<div class="view" data-view="mazu">
+<section class="page-banner" style="background-image:linear-gradient(rgba(20,35,55,.5),rgba(20,35,55,.55)),url('assets/mazu-1.jpg');">
+    <div>
+      <h1>妈祖文化</h1>
+      <p>海神娘娘庇佑海疆 · 慈眉善目护佑舟航</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="breadcrumb"><a href="#/home">首页</a><span>/</span>妈祖文化</div>
+  </div>
+
+  <!-- 妈祖信仰概述 -->
+  <section class="section">
+    <div class="container two-col">
+      <div class="col-text">
+        <h3>海神妈祖，泽被沿海</h3>
+        <p>妈祖原名林默，北宋建隆元年（960年）生于莆田湄洲岛。她识天文、懂医理、善舟楫，常在海上拯溺救难；雍熙四年（987年），因救助海难遇难，年仅28岁。乡人感其恩德，在湄洲屿立庙祭祀，尊为妈祖。从宋高宗首次赐封“灵惠夫人”起，历代朝廷共褒封36次，封号由夫人、妃、天妃、天后直至“天上圣母”。妈祖信俗以“立德、行善、大爱”为核心。湄洲妈祖祖庙董事会的解释是：立德是敬畏自然，行善是风险来临时的彼此搀扶，大爱是超越血缘与地缘的关怀。</p>
+        <p>2009年，“妈祖信俗”被列入联合国教科文组织人类非物质文化遗产代表作名录，成为中国首个信俗类世界非遗。据新华社报道，如今全球50个国家和地区分布着超过一万座妈祖宫庙。长乐滨江临海，先民以海为田、以舟为业，出海前祭祀妈祖、祈风求安，是当地世代相传的民俗传统。</p>
+        <div class="src">
+          <span class="src-label">资料来源：</span>
+          <a href="https://www.ihchina.cn/Article/Index/detail?id=11811" target="_blank" rel="noopener">中国非物质文化遗产网·妈祖信俗</a>
+          <a href="https://ich.unesco.org/en/RL/mazu-belief-and-customs-00227" target="_blank" rel="noopener">UNESCO Intangible Cultural Heritage·Mazu belief and customs</a>
+          <a href="https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/flsxkmh/202407/t20240718_6485121.htm" target="_blank" rel="noopener">福建省人民政府·妈祖文化：以海为媒 闪耀世界</a>
+          <a href="https://m.thepaper.cn/newsDetail_forward_34410178" target="_blank" rel="noopener">新华社/参考消息·妈祖文化为文明互鉴贡献东方智慧</a>
+        </div>
+      </div>
+      <div class="col-img"><img src="assets/mazu-2.jpg" alt="泥塑妈祖神像"></div>
+    </div>
+  </section>
+
+  <!-- 诗句引言 -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="verse-quote">
+        <p>慈眉慧眼护舟航，朱衣如月照沧溟；千年香火连丝路，一片仁心向海生。</p>
+        <cite>—— 妈祖信俗 · 长乐滨海</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- 显应宫妈祖塑像 -->
+  <section class="section" style="background:#efe6d4;">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">MAZU STATUE</div>
+        <h2>显应宫妈祖泥塑群像</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="two-col reverse">
+        <div class="col-text">
+          <h3>显应宫地下古宫的妈祖神龛</h3>
+          <p>据长乐区人民政府公布的资料，显应宫地下宫左边为妈祖神龛，右边为“巡海大臣”神龛，泥彩塑群保持原祀奉序列。出土神像五十余尊（可修复44尊），虽被掩埋百余年，色彩依然艳丽，朱红、绿、金等彩绘犹存。</p>
+          <p>为保护文物，出土泥塑与石墙在原址原样保护，原有神像、柱础、神龛等按旧定位留存，供海内外信众与游客瞻仰，是研究古代泥塑工艺与东南沿海民间信仰的珍贵实物。</p>
+          <div class="src">
+            <span class="src-label">资料来源：</span>
+            <a href="http://www.fzcl.gov.cn/xjwz/zjcl/rwls/202308/t20230807_4650686.htm" target="_blank" rel="noopener">福州市长乐区人民政府·探秘长乐显应宫</a>
+            <a href="http://cl.fjsen.com/2024-09/29/content_31633108.htm" target="_blank" rel="noopener">东南网·长乐显应宫泥塑群</a>
+          </div>
+        </div>
+        <div class="col-img"><img src="assets/mazu-1.jpg" alt="妈祖金身神像"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 妈祖与海丝 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">MAZU &amp; MARITIME SILK ROAD</div>
+        <h2>妈祖信仰与海上丝路</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-body">
+            <span class="tag">航海祭祀</span>
+            <h3>舟师祈风祭海</h3>
+            <p>据福建省人民政府介绍，明宣德六年（1431年），郑和在第七次下西洋前命人重修长乐南山天妃行宫，并撰写《天妃之神灵应记》碑文。船队在太平港驻泊候风期间，招募水手、修造船舶、祭祀海神、伺风开洋，祭海是开洋前的重要仪式。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <span class="tag">历史渊源</span>
+            <h3>《天妃灵应之记》碑</h3>
+            <p>郑和第七次下西洋前在长乐候风时刻立《天妃灵应之记》碑，碑文记述七下西洋经历，并记载海神庇佑、舟师累驻于斯、伺风开洋等史实。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <span class="tag">文化传承</span>
+            <h3>海丝文化纽带</h3>
+            <p>妈祖信俗是海上丝绸之路的重要文化纽带。显应宫将妈祖与郑和（巡海大臣）同殿并祀，是长乐海洋文化与海丝文化的重要载体。</p>
+          </div>
+        </div>
+      </div>
+      <div class="src">
+        <span class="src-label">资料来源：</span>
+        <a href="https://www.fzcl.gov.cn/xjwz/zjcl/rwls/202208/t20220818_4419025.htm" target="_blank" rel="noopener">福州市长乐区人民政府·郑和七下西洋中的长乐印记</a>
+        <a href="http://wwj.wlt.fj.gov.cn/xwzx/mtgz/202407/t20240715_6483824.htm" target="_blank" rel="noopener">福建省文物局·郑和下西洋，为何从福建开洋</a>
+        <a href="https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/flsxkmh/202407/t20240718_6485121.htm" target="_blank" rel="noopener">福建省人民政府·妈祖文化（郑和重修天妃行宫）</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="note">
+        <strong>民俗提示：</strong>妈祖信仰相关民俗活动、祭典庙会以当地宫庙与文旅部门公告为准。参观宫庙时请保持肃穆，遵守文物保护与参观秩序。
+      </div>
+    </div>
+  </section>
+</div>
+<div class="view" data-view="sights">
+<section class="page-banner" style="background-image:linear-gradient(rgba(20,35,55,.5),rgba(20,35,55,.55)),url('assets/pagoda-2.jpg');">
+    <div>
+      <h1>名胜古迹</h1>
+      <p>南山塔影 · 府第古街 · 远航丰碑</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="breadcrumb"><a href="#/home">首页</a><span>/</span>名胜古迹</div>
+  </div>
+
+  <!-- 圣寿宝塔 -->
+  <section class="section">
+    <div class="container two-col">
+      <div class="col-text">
+        <div class="tag">全国重点文物保护单位 · 海丝史迹</div>
+        <h3>圣寿宝塔（三峰寺塔）</h3>
+        <p>圣寿宝塔又名三峰寺塔，原为宋徽宗祝寿而建，故名“圣寿”。它始建于北宋绍圣三年（1096年），政和七年（1117年）十月二十三日竣工，前后二十一年。塔高27.4米，八角七层，石构仿木楼阁式，由塔基、塔身、塔刹三部分组成，穿心式结构，内设塔梯、外设平座。塔基八面环饰狮子、牡丹石刻，一层塔壁刻着佛教故事浮雕。第七层塔壁至今留有“圣寿宝塔时政和丁酉十一月二十三日圆满”的刊铭，把竣工年月刻进了石头。</p>
+        <p>明嘉靖年间，长乐知县潘府曾将它改名“雁塔”，一层南面至今阴刻“雁塔”横额，二层正门则挂着“圣寿宝塔”石匾。据福州新闻网报道，1405年冬日，郑和的船队首次抵达长乐；算一算，那时这座塔已在南山矗立了288年。对船队而言，它既是进港的航标，也是登高俯瞰太平港的瞭望台，郑和下西洋期间还曾多次主持修葺。2006年，圣寿宝塔被公布为第六批全国重点文物保护单位；2012年12月，又作为海上丝绸之路中国世界文化遗产预备名单的福州遗址点被公布。</p>
+        <div class="src">
+          <span class="src-label">资料来源：</span>
+          <a href="https://www.fzcl.gov.cn/xjwz/zjcl/rwls/202005/t20200525_3287242.htm" target="_blank" rel="noopener">福州市长乐区人民政府·长乐圣寿宝塔</a>
+          <a href="https://www.fuzhou.gov.cn/zgfzzt/lswhmcgwh/zwgk/ztzl/bhqy/202009/t20200910_3494490.htm" target="_blank" rel="noopener">福州市人民政府·圣寿宝塔及天妃灵应之记碑</a>
+          <a href="https://m.fznews.com.cn/fzxw/20230413/15pH0tPEI9.shtml" target="_blank" rel="noopener">福州新闻网·长乐圣寿宝塔：600年前郑和下西洋的航标</a>
+          <a href="http://fz.fjdsfzw.org.cn/wap/2023-05-26/content_125795.html" target="_blank" rel="noopener">福州史志网·圣寿宝塔</a>
+        </div>
+      </div>
+      <div class="col-img"><img src="assets/pagoda-1.jpg" alt="圣寿宝塔"></div>
+    </div>
+  </section>
+
+  <!-- 和平街 -->
+  <section class="section" style="background:#efe6d4;">
+    <div class="container two-col reverse">
+      <div class="col-text">
+        <div class="tag">省级历史文化街区</div>
+        <h3>和平街特色历史文化街区</h3>
+        <p>和平街已列入福建省第六批省级历史文化街区。长乐自古“枕山襟水，交通便利”，水陆通达，商埠繁华。和平街要做的，不只是保留几栋老房子，更是为这座老城守住海丝与侨乡的乡愁。</p>
+        <p>2018年启动修复以来，当地坚持用传统材料、工艺和规制修旧如旧。首期129亩范围内的不可移动文物、历史建筑、传统风貌建筑和主要街巷已完成修缮。街区里仍保存着170多座明清府第与古民居，“五街十巷”呈鱼骨状铺开。走在青石板上，明清的街巷肌理与建筑风貌，似乎还完整地留在原处。</p>
+        <p>与街区相邻的十洋街，曾是郑和舟师的驻军与造船之地。明弘治《长乐县志》记下一句古谶：“首石山鸣出大魁，十洋成市状元来。”永乐年间，长乐人李骐、马铎相继状元及第；郑和船队驻泊时，这里人物辏集、贸易如云，“十洋成市”由此成为长乐的一段佳话。</p>
+        <p>和平街180号的陈氏民居，前后三进、建筑面积1780平方米，是长乐城区保存完好、规模可观的古厝，如今辟为文化馆。司马巷9号则是明代嘉靖、隆庆、万历年间兵部侍郎陈省的府第“司马第”。据长乐区政府介绍，陈省曾在司马里一带修建36栋府第，使这里成为高官名宦的集中地；如今司马第作为吴航老城博物馆，恰好可以读懂旧时长乐的门第与生活。</p>
+        <div class="src">
+          <span class="src-label">资料来源：</span>
+          <a href="https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/sdjj/wvjj/202507/t20250715_6967217.htm" target="_blank" rel="noopener">福建省人民政府·长乐区和平街：千年府第街 新生焕光彩</a>
+          <a href="http://wwj.wlt.fujian.gov.cn/xwzx/wbyw/202309/t20230901_6248106.htm" target="_blank" rel="noopener">福建省文物局·长乐和平街：东南舟航城 千年府第街</a>
+          <a href="http://www.fzcl.gov.cn/xjwz/zwgk/jytabl/zxta/202012/t20201221_3876392.htm" target="_blank" rel="noopener">福州市长乐区人民政府·历史文化街区命名提案答复（十洋街、司马里）</a>
+          <a href="https://www.clnews.com.cn/html/15/2014-08-26/08245935171.shtml" target="_blank" rel="noopener">长乐新闻网·长乐太平港：郑和下西洋开洋地</a>
+        </div>
+      </div>
+      <div class="col-img"><img src="assets/street-2.jpg" alt="和平街历史文化街区航拍"></div>
+    </div>
+  </section>
+
+  <!-- 郑和史迹 -->
+  <section class="section">
+    <div class="container two-col">
+      <div class="col-text">
+        <div class="tag">郑和史迹陈列馆</div>
+        <h3>郑和公园与《天妃灵应之记》碑</h3>
+        <p>一块碑，1177个字，记下了七下西洋的全过程。《天妃灵应之记》碑俗称郑和碑，是郑和在宣德六年（1431年）第七次下西洋前，于长乐候风时刻立的。碑用黑色页岩雕成，高1.62米、宽0.78米、厚仅0.16米；碑文楷书31行，每行68字，共1177字，除9字磨损外基本完整可读，碑额篆书“天妃灵应之记”六字中已有两字残损。</p>
+        <p>这块碑的命运颇曲折。天妃宫倒塌后，碑被埋入土中；1930年，一位农民在遗址挖土时将它发现，长乐县长吴鼎芬派人移至县署“思善斋”侧，吴离任后碑又被荒草掩盖。1935年，县长王伯秋从县署档案中查到记载，重新寻获，并摹拓分寄海内外学者鉴定；史学家郑鹤声1936年亲赴长乐考察、撰文推介。抗战期间碑被运至南平保护，战后移回，1961年列为第一批省级文物保护单位。据长乐官方介绍，它是目前国内仅存的、详细记载郑和下西洋的石碑。碑文里那句“余由舟师累驻于斯，伺风开洋”，把长乐作为舟师驻泊基地与开洋起点的地位写得确凿。南山郑和公园临江立着巨型郑和石雕像，与郑和史迹陈列馆一起，替六百年前的远航留住了记忆。</p>
+        <div class="src">
+          <span class="src-label">资料来源：</span>
+          <a href="https://www.fzcl.gov.cn/xjwz/zjcl/rwls/202005/t20200525_3287242.htm" target="_blank" rel="noopener">福州市长乐区人民政府·长乐圣寿宝塔（含郑和碑档案）</a>
+          <a href="https://www.fuzhou.gov.cn/zgfzzt/lswhmcgwh/zwgk/ztzl/bhqy/202009/t20200910_3494490.htm" target="_blank" rel="noopener">福州市人民政府·天妃灵应之记碑</a>
+          <a href="http://fz.fjdsfzw.org.cn/wap/2023-06-26/content_126800.html" target="_blank" rel="noopener">福州史志网·郑和碑：仅存的详载郑和下西洋石碑</a>
+          <a href="http://www.fzcl.gov.cn/xjwz/zjcl/rwls/202208/t20220822_4420506.htm" target="_blank" rel="noopener">福州市长乐区人民政府·郑和碑扬名与王伯秋</a>
+        </div>
+      </div>
+      <div class="col-img"><img src="assets/zhenghe-1.jpg" alt="郑和石雕像"></div>
+    </div>
+  </section>
+
+  <!-- 古迹画廊 -->
+  <section class="section" style="background:#efe6d4;">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">GALLERY</div>
+        <h2>古迹掠影</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="gallery">
+        <figure><img src="assets/pagoda-2.jpg" alt="三峰寺山门"><figcaption>三峰寺山门，与圣寿宝塔同处南山（图片来源：福州新闻网）</figcaption></figure>
+        <figure><img src="assets/street-1.jpg" alt="和平街牌坊"><figcaption>和平街司马第牌坊，古韵悠长</figcaption></figure>
+        <figure><img src="assets/house.jpg" alt="和平街明清古民居门楼"><figcaption>和平街内的明清古民居门第，青砖黛瓦（图片来源：福建省人民政府）</figcaption></figure>
+      </div>
+      <div class="src" style="margin-top:18px;">
+        <span class="src-label">图片来源：</span>
+        <a href="https://m.fznews.com.cn/fzxw/20230413/15pH0tPEI9.shtml" target="_blank" rel="noopener">福州新闻网·圣寿宝塔</a>
+        <a href="https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/sdjj/wvjj/202507/t20250715_6967217.htm" target="_blank" rel="noopener">福建省人民政府·和平街历史文化街区</a>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="view" data-view="wetland">
+<section class="page-banner" style="background-image:linear-gradient(rgba(20,35,55,.5),rgba(20,35,55,.55)),url('assets/wetland-1.jpg');">
+    <div>
+      <h1>滨海风光</h1>
+      <p>江海交汇湿地秘境 · 万鸟翔集东方秘境</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="breadcrumb"><a href="#/home">首页</a><span>/</span>滨海风光</div>
+  </div>
+
+  <!-- 湿地概述 -->
+  <section class="section">
+    <div class="container two-col">
+      <div class="col-text">
+        <h3>闽江河口国家湿地公园</h3>
+        <p>闽江河口国家湿地公园在长乐东北部、闽江入海口南侧，正卡在东亚—澳大利西亚候鸟迁徙的重要通道上。这里是候鸟的越冬地、停歇地，也是众多珍稀濒危鸟类的栖息地。每年迁徙季，超过5万只水鸟在此停留，“百鸟乐园”之名由此而来。</p>
+        <p>数字最能说明这片湿地的分量。公园总面积281.85公顷，湿地率高达91%；维管束植物59科147种，野生脊椎动物139科552种，其他水生生物612种。园内还建有湿地博物馆、马山炮台遗址公园。2020年，它入选国家重要湿地名录；2023年，又入选国际重要湿地名录，并先后获得“中国中华凤头燕鸥之乡”“中国十大魅力湿地”等称号。</p>
+        <div class="src">
+          <span class="src-label">资料来源：</span>
+          <a href="http://lyj.fj.gov.cn/bmsjk/sdgy/202012/t20201210_5479469.htm" target="_blank" rel="noopener">福建省林业局·长乐闽江河口国家湿地公园</a>
+          <a href="https://www.fujian.gov.cn/zwgk/ztzl/gjcjgxgg/dt/202302/t20230203_6102609.htm" target="_blank" rel="noopener">福建省人民政府·我省新添一处国际重要湿地</a>
+          <a href="https://fzly.fuzhou.gov.cn/zwgk/gzdt/lydt/202611/t20261123_5395985.htm" target="_blank" rel="noopener">福州市林业局·黑脸琵鹭数量创新高</a>
+          <a href="http://www.fj.xinhuanet.com/20261121/cb6c6004d3844613828bd9eb60eb1326/c.html" target="_blank" rel="noopener">新华网·闽江河口湿地“万羽云集”</a>
+        </div>
+      </div>
+      <div class="col-img"><img src="assets/wetland-1.jpg" alt="闽江河口湿地航拍"></div>
+    </div>
+  </section>
+
+  <!-- 生态观鸟 -->
+  <section class="section" style="background:#efe6d4;">
+    <div class="container two-col reverse">
+      <div class="col-text">
+        <h3>万鸟翔集，观鸟胜地</h3>
+        <p>据福建省人民政府公布，湿地分布有世界自然保护联盟红色名录极危物种8种、濒危物种7种、易危物种11种，国家一级重点保护野生动物21种。鸟类记录还在持续增加。福州市林业局2026年11月披露，记录鸟类已由2024年科考的337种增至350多种，其中16种水鸟的种群数量超过全球1%的标准；常年分布和越冬的水鸟超过5万只，越冬期水鸟则在2万只以上。</p>
+        <p>黑脸琵鹭、中华凤头燕鸥、勺嘴鹬并称“闽江三宝”。黑脸琵鹭对水质和食物极为敏感，被视作湿地生态的“晴雨表”：2003年监测时，这里只有10余只；2026年迁徙季首次突破200只。2025年6月，世界自然保护联盟将其受威胁等级由“濒危”下调为“易危”，全球种群回升至7000多只。更稀少的中华凤头燕鸥全球仅存200余只，每年4月至9月在湿地与马祖之间活动。沿栈道与浮桥穿行，潮汐往复、滩涂与红树林、芦苇荡交错，是这片河口最动人的底色。</p>
+        <div class="src">
+          <span class="src-label">资料来源：</span>
+          <a href="https://fzly.fuzhou.gov.cn/zwgk/gzdt/lydt/202611/t20261123_5395985.htm" target="_blank" rel="noopener">福州市林业局·黑脸琵鹭数量创新高（图片来源：白鹭群）</a>
+          <a href="http://www.fj.xinhuanet.com/20261121/cb6c6004d3844613828bd9eb60eb1326/c.html" target="_blank" rel="noopener">新华网·闽江河口湿地“万羽云集”</a>
+        </div>
+      </div>
+      <div class="col-img"><img src="assets/wetland-2.jpg" alt="闽江河口湿地的白鹭群"></div>
+    </div>
+  </section>
+
+  <!-- 生态数据 -->
+  <section class="section">
+    <div class="container">
+      <div class="stats">
+        <div class="stat"><div class="num">281.85</div><div class="label">湿地公园面积（公顷）</div></div>
+        <div class="stat"><div class="num">91%</div><div class="label">湿地覆盖率</div></div>
+        <div class="stat"><div class="num">552</div><div class="label">野生脊椎动物（种）</div></div>
+        <div class="stat"><div class="num">5万+</div><div class="label">常年分布及越冬水鸟（只）</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="note">
+        <strong>观鸟与游览提示：</strong>观鸟黄金期集中在每年11月至次年2月，12月鸟类数量最高，可达2万只以上；高潮位前后一两个小时，水鸟相对集中，更容易看到“鸟浪”。请保持安静、保持距离，不惊扰鸟类与栖息环境；潮汐与候鸟数量随季节、天气变化，出行前建议查阅公园开放公告，文明游览、保护湿地生态。
+      </div>
+    </div>
+  </section>
+</div>
+<div class="view" data-view="food">
+<section class="page-banner" style="background-image:linear-gradient(rgba(20,35,55,.5),rgba(20,35,55,.55)),url('assets/food-1.jpg');">
+    <div>
+      <h1>风味美食</h1>
+      <p>山海馈赠 · 渔村老味 · 舌尖长乐</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="breadcrumb"><a href="#/home">首页</a><span>/</span>风味美食</div>
+  </div>
+
+  <!-- 长乐鱼丸 -->
+  <section class="section">
+    <div class="container two-col">
+      <div class="col-text">
+        <h3>长乐鱼丸 · 手打包心</h3>
+        <p>长乐鱼丸是福州鱼丸的代表风味之一，尤以漳港一带所产闻名。选用新鲜海鱼取肉剁茸，搭配薯粉反复捶打揉成鱼皮，内包猪肉肉馅，制成个头饱满、皮薄馅足的包心鱼丸。</p>
+        <p>下锅煮熟后，鱼皮爽滑弹牙，咬开一口，肉馅鲜香多汁，清汤点缀葱花胡椒，是长乐街头巷尾最朴实的市井滋味。老字号鱼丸店手打现做，是游客探访吴航老城时不可错过的地道味道。</p>
+      </div>
+      <div class="col-img"><img src="assets/food-1.jpg" alt="长乐包心鱼丸"></div>
+    </div>
+  </section>
+
+  <!-- 美食卡片 -->
+  <section class="section" style="background:#efe6d4;">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">LOCAL DELICACY</div>
+        <h2>吴航风味一览</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-img"><img src="assets/food-2.jpg" alt="老字号鱼丸店"></div>
+          <div class="card-body">
+            <span class="tag">老字号小吃</span>
+            <h3>手打鳗鱼丸</h3>
+            <p>以青鳗鱼肉手打制皮，包入鲜肉馅，汤清味鲜，丸子Q弹饱满，是长乐人日常最惦念的家乡味。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <span class="tag">滨海物产</span>
+            <h3>时令海鲜</h3>
+            <p>滨江临海的长乐，滩涂与渔场盛产蛏、蛤、蟹、鱼等时令海产，清蒸白灼最能凸显海鲜的鲜甜本味，渔村风味质朴鲜美。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <span class="tag">闽东甜点</span>
+            <h3>芋泥与甜品</h3>
+            <p>闽式甜品绵密香甜，槟榔芋泥细腻油润，搭配花生、红枣等配料，是长乐宴席与小吃摊上常见的收尾甜点。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="note">
+        <strong>美食提示：</strong>以上风味为长乐本地代表性饮食概述，具体店铺、菜式与价格以当地实际经营为准；海鲜请选择正规经营场所，按需点餐、文明用餐。
+      </div>
+    </div>
+  </section>
+</div>
+<div class="view" data-view="exhibition">
+<section class="page-banner" style="background-image:linear-gradient(rgba(20,35,55,.55),rgba(20,35,55,.6)),url('assets/street-2.jpg');">
+    <div>
+      <h1>吴航影像展</h1>
+      <p>六厅十六帧 · 从海丝古塔到滨海湿地</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="breadcrumb"><a href="#/home">首页</a><span>/</span>展览图</div>
+  </div>
+
+  <main class="container">
+    <!-- 展厅 01 海丝史迹 -->
+    <section class="ex-hall reveal">
+      <div class="ex-hall-head">
+        <div class="ex-hall-no">01</div>
+        <div class="ex-hall-titles">
+          <h3>海丝史迹 · 南山塔影与远航丰碑</h3>
+          <p>南山塔影、郑和碑刻，记录吴航作为郑和舟师驻泊基地与开洋起点的历史。</p>
+        </div>
+      </div>
+      <div class="ex-grid">
+        <figure class="ex-item">
+          <div class="ex-img"><img src="assets/pagoda-1.jpg" alt="圣寿宝塔"></div>
+          <figcaption>
+            <h4>圣寿宝塔（三峰寺塔）</h4>
+            <p>始建于北宋绍圣三年（1096年），高 27.4 米，八角七层石构仿木楼阁式。1405 年郑和船队首次抵达长乐时，塔已在南山矗立 288 年，既是进港航标，也是登高俯瞰太平港的瞭望台。</p>
+            <div class="ex-src"><span class="ex-src-label">来源：</span><a href="https://m.fznews.com.cn/fzxw/20230413/15pH0tPEI9.shtml" target="_blank" rel="noopener">福州新闻网</a> · <a href="https://www.fzcl.gov.cn/xjwz/zjcl/rwls/202005/t20200525_3287242.htm" target="_blank" rel="noopener">长乐区人民政府</a></div>
+          </figcaption>
+        </figure>
+        <figure class="ex-item">
+          <div class="ex-img"><img src="assets/pagoda-2.jpg" alt="三峰寺山门"></div>
+          <figcaption>
+            <h4>三峰寺山门</h4>
+            <p>三峰寺与圣寿宝塔同处南山，山门是南山古迹群的组成部分，与古塔相望。</p>
+            <div class="ex-src"><span class="ex-src-label">来源：</span><a href="https://m.fznews.com.cn/fzxw/20230413/15pH0tPEI9.shtml" target="_blank" rel="noopener">福州新闻网</a></div>
+          </figcaption>
+        </figure>
+        <figure class="ex-item">
+          <div class="ex-img"><img src="assets/zhenghe-1.jpg" alt="郑和石雕像"></div>
+          <figcaption>
+            <h4>南山郑和石雕像</h4>
+            <p>郑和公园临江而立的巨型郑和石雕像，与郑和史迹陈列馆一起，为六百年前的远航留住记忆。</p>
+            <div class="ex-src"><span class="ex-src-label">来源：</span><a href="https://www.fzcl.gov.cn/xjwz/zjcl/rwls/202005/t20200525_3287242.htm" target="_blank" rel="noopener">长乐区人民政府</a></div>
+          </figcaption>
+        </figure>
+        <figure class="ex-item">
+          <div class="ex-img"><img src="assets/zhenghe-2.jpg" alt="天妃灵应之记碑"></div>
+          <figcaption>
+            <h4>《天妃灵应之记》碑</h4>
+            <p>宣德六年（1431年）郑和第七次下西洋前于长乐候风时刻立，碑文楷书 31 行、共 1177 字。据长乐官方介绍，它是目前国内仅存的、详细记载郑和下西洋的石碑。</p>
+            <div class="ex-src"><span class="ex-src-label">来源：</span><a href="https://www.fuzhou.gov.cn/zgfzzt/lswhmcgwh/zwgk/ztzl/bhqy/202009/t20200910_3494490.htm" target="_blank" rel="noopener">福州市人民政府</a> · <a href="http://fz.fjdsfzw.org.cn/wap/2023-06-26/content_126800.html" target="_blank" rel="noopener">福州史志网</a></div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 展厅 02 和平古街 -->
+    <section class="ex-hall reveal">
+      <div class="ex-hall-head">
+        <div class="ex-hall-no">02</div>
+        <div class="ex-hall-titles">
+          <h3>和平古街 · 五街十巷府第群</h3>
+          <p>省级历史文化街区，170 多座明清府第与古民居沿鱼骨状街巷铺开，修旧如旧留住老城肌理。</p>
+        </div>
+      </div>
+      <div class="ex-grid">
+        <figure class="ex-item">
+          <div class="ex-img"><img src="assets/street-2.jpg" alt="和平街历史文化街区航拍"></div>
+          <figcaption>
+            <h4>和平街历史文化街区航拍</h4>
+            <p>和平街已列入福建省第六批省级历史文化街区，“五街十巷”呈鱼骨状铺开，首期 129 亩范围内的不可移动文物、历史建筑与传统风貌建筑已完成修缮。</p>
+            <div class="ex-src"><span class="ex-src-label">来源：</span><a href="https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/sdjj/wvjj/202507/t20250715_6967217.htm" target="_blank" rel="noopener">福建省人民政府</a></div>
+          </figcaption>
+        </figure>
+        <figure class="ex-item">
+          <div class="ex-img"><img src="assets/street-1.jpg" alt="和平街司马第牌坊"></div>
+          <figcaption>
+            <h4>司马第牌坊</h4>
+            <p>司马巷 9 号为明代嘉靖、隆庆、万历年间兵部侍郎陈省的府第“司马第”。据长乐区政府介绍，陈省曾在司马里一带修建 36 栋府第，如今司马第作为吴航老城博物馆。</p>
+            <div class="ex-src"><span class="ex-src-label">来源：</span><a href="https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/sdjj/wvjj/202507/t20250715_6967217.htm" target="_blank" rel="noopener">福建省人民政府</a> · <a href="http://wwj.wlt.fujian.gov.cn/xwzx/wbyw/202309/t20230901_6248106.htm" target="_blank" rel="noopener">福建省文物局</a></div>
+          </figcaption>
+        </figure>
+        <figure class="ex-item">
+          <div class="ex-img"><img src="assets/house.jpg" alt="和平街明清古民居门楼"></div>
+          <figcaption>
+            <h4>明清古民居门楼</h4>
+            <p>和平街 180 号陈氏民居前后三进、建筑面积 1780 平方米，是长乐城区保存完好、规模可观的古厝，如今辟为文化馆。</p>
+            <div class="ex-src"><span class="ex-src-label">来源：</span><a href="https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/sdjj/wvjj/202507/t20250715_6967217.htm" target="_blank" rel="noopener">福建省人民政府</a></div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 展厅 03 显应宫 -->
+    <section class="ex-hall reveal">
+      <div class="ex-hall-head">
+        <div class="ex-hall-no">03</div>
+        <div class="ex-hall-titles">
+          <h3>显应宫 · 地下古宫与泥塑群像</h3>
+          <p>一次偶然的建房开挖，让掩埋百余年的古宫重见天日；五十余尊泥塑保持原祀奉序列，妈祖与“巡海大臣”同殿并祀。</p>
+        </div>
+      </div>
+      <div class="ex-grid">
+        <figure class="ex-item">
+          <div class="ex-img"><img src="assets/xianying-1.jpg" alt="显应宫遗址发掘现场"></div>
+          <figcaption>
+            <h4>显应宫遗址发掘现场</h4>
+            <p>显应宫始建于宋绍兴八年（1138年），约清光绪年间被灾害掩埋；1992 年村民挖基建房时偶然出土。现为全国重点文物保护单位、国家 AAA 级旅游景区。</p>
+            <div class="ex-src"><span class="ex-src-label">来源：</span><a href="https://www.fzcl.gov.cn/xjwz/ztzl/clly/jdjs/201708/t20170807_1533293.htm" target="_blank" rel="noopener">长乐区人民政府·景点介绍</a> · <a href="http://www.fzcl.gov.cn/xjwz/zjcl/rwls/202308/t20230807_4650686.htm" target="_blank" rel="noopener">长乐区人民政府·探秘显应宫</a></div>
+          </figcaption>
+        </figure>
+        <figure class="ex-item">
+          <div class="ex-img"><img src="assets/xianying-2.jpg" alt="显应宫宫内大殿"></div>
+          <figcaption>
+            <h4>显应宫宫内大殿</h4>
+            <p>重建后的显应宫分地面新宫与地下古宫两部分，刻意保留原遗址的旧标高，神像、柱础、神龛仍按当年的位置安放。</p>
+            <div class="ex-src"><span class="ex-src-label">来源：</span><a href="http://www.fzcl.gov.cn/xjwz/zjcl/rwls/202308/t20230807_4650686.htm" target="_blank" rel="noopener">长乐区人民政府·探秘显应宫</a></div>
+          </figcaption>
+        </figure>
+        <figure class="ex-item">
+          <div class="ex-img"><img src="assets/xianying-3.jpg" alt="显应宫出土泥塑群像"></div>
+          <figcaption>
+            <h4>出土泥塑群像</h4>
+            <p>考古共出土神像五十余尊，其中 44 尊可修复，是福建迄今发掘数量最多、年代最远、艺术价值最高的泥彩塑群之一。妈祖与“巡海大臣”一左一右同殿并祀。</p>
+            <div class="ex-src"><span class="ex-src-label">来源：</span><a href="http://www.fzcl.gov.cn/xjwz/zjcl/rwls/202308/t20230807_4650686.htm" target="_blank" rel="noopener">长乐区人民政府·探秘显应宫</a></div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 展厅 04 妈祖文化 -->
+    <section class="ex-hall reveal">
+      <div class="ex-hall-head">
+        <div class="ex-hall-no">04</div>
+        <div class="ex-hall-titles">
+          <h3>妈祖文化 · 海神信俗与海丝纽带</h3>
+          <p>妈祖信俗于 2009 年列入联合国教科文组织人类非物质文化遗产代表作名录，是中国首个信俗类世界非遗。</p>
+        </div>
+      </div>
+      <div class="ex-grid">
+        <figure class="ex-item">
+          <div class="ex-img"><img src="assets/mazu-1.jpg" alt="妈祖金身神像"></div>
+          <figcaption>
+            <h4>妈祖金身神像</h4>
+            <p>据长乐区人民政府公布的资料，显应宫地下宫左边为妈祖神龛，泥彩塑群保持原祀奉序列；虽被掩埋百余年，朱红、绿、金等彩绘依然艳丽。</p>
+            <div class="ex-src"><span class="ex-src-label">来源：</span><a href="http://www.fzcl.gov.cn/xjwz/zjcl/rwls/202308/t20230807_4650686.htm" target="_blank" rel="noopener">长乐区人民政府·探秘显应宫</a></div>
+          </figcaption>
+        </figure>
+        <figure class="ex-item">
+          <div class="ex-img"><img src="assets/mazu-2.jpg" alt="泥塑妈祖神像"></div>
+          <figcaption>
+            <h4>泥塑妈祖神像</h4>
+            <p>妈祖原名林默，北宋建隆元年（960年）生于莆田湄洲岛。2009 年“妈祖信俗”列入联合国教科文组织人类非物质文化遗产代表作名录，成为中国首个信俗类世界非遗。</p>
+            <div class="ex-src"><span class="ex-src-label">来源：</span><a href="https://www.ihchina.cn/Article/Index/detail?id=11811" target="_blank" rel="noopener">中国非物质文化遗产网</a> · <a href="https://ich.unesco.org/en/RL/mazu-belief-and-customs-00227" target="_blank" rel="noopener">UNESCO</a></div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 展厅 05 滨海湿地 -->
+    <section class="ex-hall reveal">
+      <div class="ex-hall-head">
+        <div class="ex-hall-no">05</div>
+        <div class="ex-hall-titles">
+          <h3>滨海湿地 · 闽江口的候鸟天堂</h3>
+          <p>国际重要湿地，东亚—澳大利西亚候鸟迁徙通道上的停歇地；黑脸琵鹭、中华凤头燕鸥、勺嘴鹬并称“闽江三宝”。</p>
+        </div>
+      </div>
+      <div class="ex-grid">
+        <figure class="ex-item">
+          <div class="ex-img"><img src="assets/wetland-1.jpg" alt="闽江河口湿地航拍"></div>
+          <figcaption>
+            <h4>闽江河口湿地航拍</h4>
+            <p>闽江河口国家湿地公园总面积 281.85 公顷，湿地率 91%；2020 年入选国家重要湿地名录，2023 年入选国际重要湿地名录。每年迁徙季超过 5 万只水鸟在此停留。</p>
+            <div class="ex-src"><span class="ex-src-label">来源：</span><a href="http://lyj.fj.gov.cn/bmsjk/sdgy/202012/t20201210_5479469.htm" target="_blank" rel="noopener">福建省林业局</a> · <a href="https://www.fujian.gov.cn/zwgk/ztzl/gjcjgxgg/dt/202302/t20230203_6102609.htm" target="_blank" rel="noopener">福建省人民政府</a></div>
+          </figcaption>
+        </figure>
+        <figure class="ex-item">
+          <div class="ex-img"><img src="assets/wetland-2.jpg" alt="闽江河口湿地的白鹭群"></div>
+          <figcaption>
+            <h4>白鹭群</h4>
+            <p>据福州市林业局 2026 年 11 月披露，湿地记录鸟类已增至 350 多种，常年分布和越冬的水鸟超过 5 万只；黑脸琵鹭、中华凤头燕鸥、勺嘴鹬并称“闽江三宝”。</p>
+            <div class="ex-src"><span class="ex-src-label">来源：</span><a href="https://fzly.fuzhou.gov.cn/zwgk/gzdt/lydt/202611/t20261123_5395985.htm" target="_blank" rel="noopener">福州市林业局</a></div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 展厅 06 长乐风味 -->
+    <section class="ex-hall reveal">
+      <div class="ex-hall-head">
+        <div class="ex-hall-no">06</div>
+        <div class="ex-hall-titles">
+          <h3>长乐风味 · 市井里的吴航味道</h3>
+          <p>手打包心鱼丸、时令海鲜与闽式甜品，是探访吴航老城时最朴实的市井滋味。</p>
+        </div>
+      </div>
+      <div class="ex-grid">
+        <figure class="ex-item">
+          <div class="ex-img"><img src="assets/food-1.jpg" alt="长乐包心鱼丸"></div>
+          <figcaption>
+            <h4>长乐包心鱼丸</h4>
+            <p>选用新鲜海鱼取肉剁茸，搭配薯粉反复捶打揉成鱼皮，内包猪肉肉馅，制成个头饱满、皮薄馅足的包心鱼丸；煮熟后鱼皮爽滑弹牙，肉馅鲜香多汁。</p>
+            <div class="ex-src"><span class="ex-src-label">来源：</span><a href="#/food">查看本站《风味美食》详情</a></div>
+          </figcaption>
+        </figure>
+        <figure class="ex-item">
+          <div class="ex-img"><img src="assets/food-2.jpg" alt="老字号鱼丸店"></div>
+          <figcaption>
+            <h4>老字号鱼丸店</h4>
+            <p>老字号鱼丸店手打现做，清汤点缀葱花胡椒，是长乐街头巷尾最朴实的市井滋味，也是游客探访吴航老城时不可错过的地道味道。</p>
+            <div class="ex-src"><span class="ex-src-label">来源：</span><a href="#/food">查看本站《风味美食》详情</a></div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="view" data-view="guide">
+<section class="page-banner" style="background-image:linear-gradient(rgba(20,35,55,.5),rgba(20,35,55,.55)),url('assets/street-1.jpg');">
+    <div>
+      <h1>游览指南</h1>
+      <p>交通 · 路线 · 贴士 · 畅游吴航</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="breadcrumb"><a href="#/home">首页</a><span>/</span>游览指南</div>
+  </div>
+
+  <!-- 交通信息 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">GETTING THERE</div>
+        <h2>交通指南</h2>
+        <div class="divider"></div>
+      </div>
+      <table class="info-table">
+        <tr><th>地理位置</th><td>福建省福州市长乐区吴航街道（长乐城区），地处闽江口南岸，距福州市区约数十公里车程。</td></tr>
+        <tr><th>自驾前往</th><td>由福州市区经机场高速/滨江滨海路往长乐方向，城区及各景区均设有停车区域；导航可直接搜索“和平街”“圣寿宝塔（南山）”“显应宫”“闽江河口国家湿地公园”。</td></tr>
+        <tr><th>公共交通</th><td>可乘坐前往长乐方向的客运班线或城市公交抵达长乐城区，再转乘当地公交、打车前往各景点；湿地与显应宫距城区有一定距离，建议提前规划班次。</td></tr>
+        <tr><th>片区距离</th><td>和平街、南山圣寿宝塔、郑和公园位于长乐城区；显应宫位于漳港街道；闽江河口湿地公园位于潭头镇、梅花镇闽江入海口一带，景点间建议安排半天至一天车程衔接。</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- 游览地图 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="kicker">MAP</div>
+        <h2>吴航游览地图</h2>
+        <div class="divider"></div>
+        <p class="map-sub">点击地图上的景点圆点，可直达对应介绍页</p>
+      </div>
+      <div class="map-card reveal delay-1">
+        <svg class="map-svg" viewBox="0 0 960 580" role="img" aria-label="长乐吴航主要景点分布示意图">
+          <!-- 陆地 -->
+          <rect x="0" y="0" width="960" height="580" fill="#eef1e4"/>
+          <!-- 海域 -->
+          <path d="M770,0 C735,80 790,150 745,235 C700,320 770,390 720,470 C695,515 725,555 705,580 L960,580 L960,0 Z" fill="#d8e8f0"/>
+          <!-- 闽江 -->
+          <path d="M0,318 C110,308 175,352 275,344 C360,337 410,312 480,322" stroke="#cfe2ec" stroke-width="24" fill="none" stroke-linecap="round"/>
+          <text x="64" y="300" font-size="15" fill="#7fa6b8" font-weight="600">闽江</text>
+          <!-- 道路（示意） -->
+          <g stroke="#d6ccb6" stroke-width="3" stroke-dasharray="9 8" fill="none" stroke-linecap="round">
+            <path d="M330,262 C420,200 510,160 600,128"/>
+            <path d="M330,262 C430,318 500,360 556,420"/>
+            <path d="M330,262 C300,300 255,335 215,360"/>
+            <path d="M556,420 C610,440 660,455 700,470"/>
+          </g>
+          <!-- 指北针 -->
+          <g transform="translate(64,62)">
+            <circle r="21" fill="#ffffff" opacity="0.9" stroke="#c9bfa8"/>
+            <path d="M0,-12 L5,7 L0,3 L-5,7 Z" fill="#8c2f2f"/>
+            <text y="-26" text-anchor="middle" font-size="13" fill="#1f3a5f" font-weight="700">N</text>
+          </g>
+
+          <!-- 吴航古城 -->
+          <a class="map-spot spot-history" href="#/history" aria-label="吴航古城，点击查看历史渊源">
+            <title>吴航古城（和平街·郑和公园）</title>
+            <circle class="spot-halo" cx="330" cy="262" r="18"/>
+            <circle class="spot-dot" cx="330" cy="262" r="8"/>
+            <text class="spot-label" x="350" y="258">吴航古城</text>
+          </a>
+          <!-- 风味美食 -->
+          <a class="map-spot spot-food" href="#/food" aria-label="风味美食街区，点击查看">
+            <title>风味美食（河下街·奎桥）</title>
+            <circle class="spot-halo" cx="372" cy="318" r="18"/>
+            <circle class="spot-dot" cx="372" cy="318" r="8"/>
+            <text class="spot-label" x="392" y="323">风味美食</text>
+          </a>
+          <!-- 名胜古迹 -->
+          <a class="map-spot spot-history" href="#/sights" aria-label="琴江满族村等名胜古迹，点击查看">
+            <title>名胜古迹（琴江满族村·猴屿）</title>
+            <circle class="spot-halo" cx="215" cy="360" r="18"/>
+            <circle class="spot-dot" cx="215" cy="360" r="8"/>
+            <text class="spot-label" x="196" y="365" text-anchor="end">琴江古迹</text>
+          </a>
+          <!-- 闽江河口湿地 -->
+          <a class="map-spot spot-sea" href="#/wetland" aria-label="闽江河口国家湿地公园，点击查看滨海风光">
+            <title>闽江河口国家湿地公园</title>
+            <circle class="spot-halo" cx="600" cy="128" r="18"/>
+            <circle class="spot-dot" cx="600" cy="128" r="8"/>
+            <text class="spot-label" x="600" y="102" text-anchor="middle">河口湿地</text>
+          </a>
+          <!-- 显应宫 -->
+          <a class="map-spot spot-mazu" href="#/xianying" aria-label="显应宫，点击查看">
+            <title>显应宫（漳港仙岐）</title>
+            <circle class="spot-halo" cx="556" cy="420" r="18"/>
+            <circle class="spot-dot" cx="556" cy="420" r="8"/>
+            <text class="spot-label" x="556" y="454" text-anchor="middle">显应宫</text>
+          </a>
+          <!-- 妈祖文化 -->
+          <a class="map-spot spot-mazu" href="#/mazu" aria-label="妈祖文化，点击查看">
+            <title>妈祖文化（显应宫·妈祖广场）</title>
+            <circle class="spot-halo" cx="648" cy="372" r="18"/>
+            <circle class="spot-dot" cx="648" cy="372" r="8"/>
+            <text class="spot-label" x="668" y="377">妈祖文化</text>
+          </a>
+          <!-- 下沙海滨 -->
+          <a class="map-spot spot-sea" href="#/wetland" aria-label="下沙海滨，点击查看滨海风光">
+            <title>下沙海滨度假村</title>
+            <circle class="spot-halo" cx="700" cy="470" r="18"/>
+            <circle class="spot-dot" cx="700" cy="470" r="8"/>
+            <text class="spot-label" x="700" y="504" text-anchor="middle">下沙海滨</text>
+          </a>
+        </svg>
+        <div class="map-legend">
+          <span><i style="background:#1f3a5f"></i>人文古迹</span>
+          <span><i style="background:#8c2f2f"></i>风味美食</span>
+          <span><i style="background:#b8893a"></i>妈祖信俗</span>
+          <span><i style="background:#3d7a99"></i>滨海生态</span>
+        </div>
+        <p class="map-tip">本图为示意，非按真实比例绘制；实际方位、道路与距离请以地图导航为准。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 分景点交通路线 -->
+  <section class="section" style="background:#efe6d4;">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="kicker">TRANSPORT</div>
+        <h2>分景点交通路线</h2>
+        <div class="divider"></div>
+        <p class="map-sub">先选择目的地，再切换自驾、地铁公交、骑行、步行查看参考路线</p>
+      </div>
+      <div class="dest-tabs reveal" id="destTabs" role="tablist" aria-label="选择目的地"></div>
+      <p class="dest-desc" id="destDesc"></p>
+      <div class="transport-card reveal delay-1">
+        <div class="mode-tabs" id="modeTabs" role="tablist" aria-label="选择出行方式"></div>
+        <div id="modePanels"></div>
+      </div>
+      <p class="transport-note">以上为公开信息整理的参考路线，公交班次、地铁运营与景区开放可能调整；出发前请用地图 App 实时导航，并确认景区最新公告。</p>
+    </div>
+  </section>
+
+  <!-- 景区周边住宿 -->
+  <section class="section" style="background:#f6f1e6;">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="kicker">STAY</div>
+        <h2>景区周边高性价比住宿</h2>
+        <div class="divider"></div>
+        <p class="map-sub">按游玩片区选择，覆盖连锁酒店、经济型宾馆、特色民宿与公寓；价格为公开信息参考，随日期与房型浮动</p>
+      </div>
+      <div class="dest-tabs reveal" id="stayTabs" role="tablist" aria-label="选择住宿片区"></div>
+      <p class="dest-desc" id="stayDesc"></p>
+      <div class="stay-grid reveal delay-1" id="stayPanel"></div>
+      <div class="stay-note-bar">
+        <b>预订提示：</b>民宿与酒店房价、房态、退改政策随节假日和旺季波动较大，下单前请在携程、美团、飞猪等平台核对实时价格、近期评价与是否含早、是否可免费取消；远郊民宿多为家庭经营，建议提前电话确认入住时间、接送与停车。
+      </div>
+    </div>
+  </section>
+
+  <!-- 主题标签 -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="tag-cloud">
+        <span>海丝文化</span><span>妈祖信俗</span><span>千年古街</span><span>古塔名刹</span>
+        <span>滨海湿地</span><span>时令海鲜</span><span>观鸟胜地</span><span>古城漫步</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 推荐路线 -->
+  <section class="section" style="background:#efe6d4;">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">ITINERARY</div>
+        <h2>推荐游览路线</h2>
+        <div class="divider"></div>
+      </div>
+
+      <h3 style="color:#1f3a5f; margin:24px 0 18px; font-family:'Noto Serif SC',serif;">一日游 · 古城海丝线</h3>
+      <div class="route-list">
+        <div class="route-item">
+          <div>
+            <h3>和平街历史文化街区</h3>
+            <p>漫步明清府第与青石板巷，探访陈氏民居、司马第（吴航老城博物馆），品读吴航老城文脉与市井烟火。</p>
+          </div>
+        </div>
+        <div class="route-item">
+          <div>
+            <h3>南山 · 圣寿宝塔 · 郑和公园</h3>
+            <p>登南山访千年石塔，参观郑和史迹陈列馆，观摩《天妃灵应之记》碑，回望六百年远航往事。</p>
+          </div>
+        </div>
+        <div class="route-item">
+          <div>
+            <h3>闽江河口国家湿地公园</h3>
+            <p>沿栈道穿行滩涂芦苇，观群鸟掠浪、落日熔金，感受滨海长乐的自然生态之美。</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="color:#1f3a5f; margin:36px 0 18px; font-family:'Noto Serif SC',serif;">两日游 · 海丝滨海线</h3>
+      <div class="route-list">
+        <div class="route-item">
+          <div>
+            <h3>第一天：城区人文</h3>
+            <p>和平街古街区 → 南山圣寿宝塔 → 郑和史迹陈列馆与天妃碑 → 城区品尝长乐鱼丸等地道风味。</p>
+          </div>
+        </div>
+        <div class="route-item">
+          <div>
+            <h3>第二天：滨海访古</h3>
+            <p>前往漳港显应宫，参观地下古宫与妈祖、巡海大臣泥塑群像 → 闽江河口湿地观鸟观海 → 滨海返程。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 实用贴士 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">TIPS</div>
+        <h2>实用贴士</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-body">
+            <span class="tag">开放时间</span>
+            <h3>以公告为准</h3>
+            <p>各街区、公园户外区域一般全天开放；陈列馆、宫庙室内场馆开放时间与节假日安排，以景区与文旅部门最新公告为准。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <span class="tag">最佳季节</span>
+            <h3>秋冬观鸟季</h3>
+            <p>秋冬季是闽江河口湿地候鸟迁徙与越冬的主要时段，观鸟体验最佳；夏季滨海日照较强，请注意防晒与补水。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <span class="tag">文明游览</span>
+            <h3>保护文物生态</h3>
+            <p>参观文保单位请勿触摸刻画文物；湿地观鸟保持安静、不惊扰鸟类；爱护环境，垃圾随身带走，共同守护海丝古城与滨海生态。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 结语 -->
+  <section class="section" style="background:#efe6d4;">
+    <div class="container" style="text-align:center;">
+      <div class="section-head">
+        <div class="kicker">WELCOME TO WUHANG</div>
+        <h2>千年吴航，欢迎您</h2>
+        <div class="divider"></div>
+      </div>
+      <p class="lead">
+        从南山塔影到和平街巷，从显应宫的千年香火到河口湿地的万鸟翔集，长乐吴航以海丝文化为脉、滨海生态为韵，
+        静候每一位远道而来的访客。愿您在吴航古城，读得见历史，望得见山海，品得到乡愁。
+      </p>
+    </div>
+  </section>
+</div>
+
+<footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <h4>吴航古城 · 长乐文旅</h4>
+          <p>千年吴航，海丝福地。欢迎走进福州长乐，探访显应宫与妈祖文化，品读南山古塔与滨海湿地交织的历史画卷。</p>
+        </div>
+        <div>
+          <h4>快速导航</h4>
+          <ul>
+            <li><a href="#/xianying">显应宫</a></li>
+            <li><a href="#/mazu">妈祖文化</a></li>
+            <li><a href="#/sights">名胜古迹</a></li>
+            <li><a href="#/wetland">滨海风光</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>文旅信息</h4>
+          <ul>
+            <li>地点：福建省福州市长乐区吴航街道</li>
+            <li>开放：全天开放（场馆以公告为准）</li>
+            <li>主题：海丝文化 · 妈祖信俗 · 滨海生态</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 吴航文旅宣传网站 · 资料整理自公开文史资料；部分图片来源：福州新闻网、福建省人民政府、福州市林业局、福州市长乐区人民政府等官方渠道</div>
+    </div>
+  </footer>
+<script>
+/* ===== 一套响应式：电脑端与手机端共用同一份页面，不再跳转独立手机版文件 ===== */
+
+/* ===== 首页开屏动画（每次重新打开首页文件播放；同一标签内站内回首页不重播） ===== */
+(function () {
+  // 路径最后一段：本地多页为 index.html；线上单页部署路径结尾无 .html（应用 ID）
+  var seg = location.pathname.split("/").filter(Boolean);
+  var last = seg[seg.length - 1] || "index.html";
+  var isHtmlPage = /\.html?$/i.test(last);
+  // 多页站：仅首页文件；单页应用：仅初始落在首页视图（hash 为空或 #/home）
+  var hash = (location.hash || "").replace(/^#\/?/, "");
+  var isHome = isHtmlPage
+    ? last === "index.html" && (!hash || hash === "home")
+    : (!hash || hash === "home");
+  if (!isHome) return;
+  // 用 sessionStorage（标签关闭即清空）：重开文件/新标签会重播；同标签内站内往返不重播
+  var KEY = "wh_landing_session";
+  var shown = false;
+  try { shown = !!sessionStorage.getItem(KEY); } catch (e) { shown = false; }
+  if (shown) return;
+
+  var land = document.createElement("div");
+  land.className = "landing";
+  land.setAttribute("aria-label", "开屏动画");
+  // 内联兜底：即便样式表加载延迟，开屏层也保持可见、不透明
+  land.style.opacity = "1";
+  land.innerHTML =
+    '<div class="landing-inner">' +
+      '<div class="landing-seal">吴</div>' +
+      '<div class="landing-title">千年吴航 · 海丝福地</div>' +
+      '<div class="landing-sub">福州 · 长乐 · 吴航古城</div>' +
+    "</div>";
+  document.body.appendChild(land);
+
+  // 不依赖 requestAnimationFrame，立即进入播放态，避免首帧未触发导致停留在透明态
+  land.classList.add("play");
+  setTimeout(function () {
+    land.style.opacity = "";
+    land.classList.add("done");
+    setTimeout(function () { land.remove(); }, 600);
+    try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+  }, 1700);
+})();
+
+/* 长乐吴航文旅网站 · 滚动进场动画 */
+(function () {
+  // 需要进场动画的元素选择器
+  var selector = '.reveal, .card, .stat, .route-item, .timeline-item, .fn-card, .gallery figure, .pair-img, .media-split, .info-table, .verse-quote';
+  var targets = document.querySelectorAll(selector);
+
+  // 同组元素按序号补延迟类，形成依次入场
+  var groups = {};
+  targets.forEach(function (el) {
+    var parent = el.parentElement || document;
+    var key = parent;
+    groups[key] = groups[key] || [];
+    groups[key].push(el);
+  });
+  Object.keys(groups).forEach(function (key) {
+    groups[key].forEach(function (el, i) {
+      if (i === 1) el.classList.add('delay-1');
+      if (i === 2) el.classList.add('delay-2');
+      if (i >= 3) el.classList.add('delay-3');
+    });
+  });
+
+  if (!('IntersectionObserver' in window) || targets.length === 0) {
+    targets.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  targets.forEach(function (el) { observer.observe(el); });
+
+  // 导航当前页高亮（依据文件名匹配）
+  var current = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-menu a').forEach(function (link) {
+    var href = link.getAttribute('href');
+    if (href === current) link.classList.add('active');
+  });
+})();
+
+/* ===== 顶部导航：按住拖动，跟随光标，拖到选项卡松手跳转 ===== */
+(function () {
+  // 仅在精确指针（鼠标）设备启用，触屏仍走原生点击
+  if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+
+  var menu = document.querySelector('.nav-menu');
+  if (!menu) return;
+
+  var links = Array.prototype.slice.call(menu.querySelectorAll('a'));
+  var ghost = null;
+  var drag = null;
+  var suppressClick = false;
+  var DRAG_THRESHOLD = 6;
+
+  function makeGhost() {
+    var g = document.createElement('div');
+    g.className = 'drag-ghost';
+    g.innerHTML = '<span class="dg-dot"></span><span class="dg-name"></span><span class="dg-hint">松开跳转</span>';
+    document.body.appendChild(g);
+    return g;
+  }
+
+  function placeGhost(x, y) {
+    if (!ghost) return;
+    ghost.style.left = x + 'px';
+    ghost.style.top = y + 'px';
+  }
+
+  function hitLink(x, y) {
+    var el = document.elementFromPoint(x, y);
+    return el ? el.closest('.nav-menu a') : null;
+  }
+
+  menu.addEventListener('mousedown', function (e) {
+    var a = e.target.closest('.nav-menu a');
+    if (!a || e.button !== 0) return;
+    drag = { link: a, startX: e.clientX, startY: e.clientY, moved: false, target: a };
+  });
+
+  document.addEventListener('mousemove', function (e) {
+    if (!drag) return;
+
+    // 超过阈值才判定为拖拽，避免误触普通点击
+    if (!drag.moved) {
+      var dx = e.clientX - drag.startX;
+      var dy = e.clientY - drag.startY;
+      if (Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
+      drag.moved = true;
+      document.body.classList.add('nav-dragging');
+      ghost = makeGhost();
+      ghost.querySelector('.dg-name').textContent = drag.link.textContent.trim();
+      placeGhost(e.clientX, e.clientY);
+      requestAnimationFrame(function () { ghost.classList.add('show'); });
+    }
+
+    placeGhost(e.clientX, e.clientY);
+
+    var target = hitLink(e.clientX, e.clientY);
+    if (target !== drag.target) {
+      if (drag.target) drag.target.classList.remove('drag-over');
+      drag.target = target;
+      if (target) target.classList.add('drag-over');
+    }
+
+    if (target) {
+      ghost.classList.add('ready');
+      ghost.querySelector('.dg-name').textContent = target.textContent.trim();
+    } else {
+      ghost.classList.remove('ready');
+    }
+  });
+
+  function finishDrag(e) {
+    if (!drag) return;
+    var d = drag;
+    drag = null;
+    document.body.classList.remove('nav-dragging');
+
+    if (d.moved) {
+      suppressClick = true;
+      var target = d.target || hitLink(e.clientX, e.clientY);
+      links.forEach(function (a) { a.classList.remove('drag-over'); });
+      if (ghost) { ghost.remove(); ghost = null; }
+      if (target && target.href) {
+        window.location.href = target.href;
+      }
+    }
+  }
+
+  document.addEventListener('mouseup', finishDrag);
+  window.addEventListener('blur', function () {
+    if (drag && drag.moved) finishDrag({ clientX: 0, clientY: 0 });
+  });
+
+  // 拖拽结束后拦截一次 click，防止重复跳转
+  document.addEventListener('click', function (e) {
+    if (suppressClick) {
+      e.preventDefault();
+      e.stopPropagation();
+      suppressClick = false;
+    }
+  }, true);
+})();
+
+/* ===== 窄屏抽屉导航（手机 / 小屏与电脑端共用一套响应式代码） ===== */
+(function () {
+  var header = document.querySelector(".site-header");
+  var navInner = header ? header.querySelector(".nav-inner") : null;
+  var menu = header ? header.querySelector(".nav-menu") : null;
+  if (!header || !navInner || !menu) return;
+
+  var mq = window.matchMedia("(max-width: 768px)");
+
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "m-menu-btn";
+  btn.setAttribute("aria-label", "打开菜单");
+  btn.setAttribute("aria-expanded", "false");
+  btn.innerHTML = "<span></span><span></span><span></span>";
+  navInner.appendChild(btn);
+
+  var mask = document.createElement("div");
+  mask.className = "m-mask";
+  document.body.appendChild(mask);
+
+  function toggle(open) {
+    document.body.classList.toggle("drawer-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  btn.addEventListener("click", function () {
+    toggle(!document.body.classList.contains("drawer-open"));
+  });
+  mask.addEventListener("click", function () { toggle(false); });
+  menu.addEventListener("click", function (e) {
+    if (e.target.closest("a")) toggle(false);
+  });
+
+  // 回到宽屏时收起抽屉，避免残留
+  function sync() { if (!mq.matches) toggle(false); }
+  if (mq.addEventListener) mq.addEventListener("change", sync);
+  else if (mq.addListener) mq.addListener(sync);
+})();
+
+/* ===== 游览指南：分景点交通路线选项卡 ===== */
+(function () {
+  "use strict";
+
+  // 路线为公开信息整理的参考方案，班次/耗时可能调整，出发前请以实时导航与官方公告为准。
+  var DATA = [
+    {
+      id: "wuhang",
+      name: "吴航古城",
+      page: "history.html",
+      desc: "和平街历史文化街区 · 郑和公园 · 南山圣寿宝塔",
+      modes: {
+        drive: {
+          label: "自驾",
+          meta: "福州市区约 40–50 公里 · 车程约 50–70 分钟（视路况）",
+          steps: [
+            "导航“和平街历史文化街区”或“郑和史迹陈列馆”，经机场高速、滨江滨海路进入长乐城区。",
+            "按现场指引将车停在街区周边停车场或路边泊位，再步行进入古街。",
+            "和平街、郑和公园、南山圣寿宝塔可连片步行游览，无需反复挪车。"
+          ],
+          tip: "古街内部多为步行区域，建议停车后步行，避免在狭窄街巷内绕行。"
+        },
+        transit: {
+          label: "地铁·公交",
+          meta: "地铁 6 号线 + 步行 / 公交接驳",
+          steps: [
+            "乘地铁 6 号线至“吴航站”，A 口出站步行约 680 米（约 13 分钟）到和平街。",
+            "前往郑和公园、圣寿宝塔可在“十洋站”D 口出站，步行约 600 米。",
+            "也可乘 617、622、616、636 等公交至吴航河下街、三峰商业街、地铁十洋站等站点。"
+          ],
+          tip: "地铁与公交的班次、站点可能调整，出发前请以实时导航和公交公告为准。"
+        },
+        bike: {
+          label: "骑行",
+          meta: "城区内约 1–2 公里 · 骑行约 10 分钟",
+          steps: [
+            "吴航站、和平街、郑和公园之间距离较近，可使用共享单车或本地骑行服务。",
+            "沿城区道路骑行，注意避让行人与机动车；进入古街后请下车推行。"
+          ],
+          tip: "骑行适合城区短距离接驳，不建议长距离骑行前往远郊景点。"
+        },
+        walk: {
+          label: "步行",
+          meta: "片区内步行约 10–20 分钟",
+          steps: [
+            "和平街、郑和公园、南山圣寿宝塔彼此相距约 1 公里以内。",
+            "可按“和平街—郑和公园—南山宝塔”的顺序步行串联，沿途有街巷与餐饮。"
+          ],
+          tip: "南山有一定坡度与台阶，建议穿舒适鞋；老人、儿童可按需打车接驳。"
+        }
+      }
+    },
+    {
+      id: "food",
+      name: "风味美食",
+      page: "food.html",
+      desc: "河下街 · 奎桥路 · 胜利路美食圈",
+      modes: {
+        drive: {
+          label: "自驾",
+          meta: "与吴航古城连片 · 城区内约 10 分钟车程",
+          steps: [
+            "导航“河下街”“奎桥路”或“胜利路”美食集中区。",
+            "商圈周边停车位有限，建议停入附近商场或公共停车场后步行觅食。"
+          ],
+          tip: "饭点人流量大，建议错峰前往，或提前确认店铺营业与排队情况。"
+        },
+        transit: {
+          label: "地铁·公交",
+          meta: "地铁 6 号线 + 步行",
+          steps: [
+            "乘 6 号线至吴航站或十洋站，出站步行约 10–15 分钟可达河下街、奎桥一带。",
+            "公交可乘 617、622、616、636 等至吴航河下街、奎桥花园等站点。"
+          ],
+          tip: "美食街区多为步行街区，公交下车后步行更方便。"
+        },
+        bike: {
+          label: "骑行",
+          meta: "距和平街约 1 公里 · 骑行约 5–10 分钟",
+          steps: [
+            "可从和平街、郑和公园骑行至河下街、奎桥美食圈。",
+            "夜间骑行注意照明与车流，停车后再进店。"
+          ],
+          tip: "美食街人流密集，建议下车推行，避免剐蹭。"
+        },
+        walk: {
+          label: "步行",
+          meta: "自和平街步行约 10 分钟",
+          steps: [
+            "从和平街沿河下街、胜利路方向步行，即可抵达鱼丸、冰饭等本地小吃集中区。",
+            "各店铺多为临街小店，可边走边逛、按需排队。"
+          ],
+          tip: "节假日热门店铺排队较长，可预留等候时间。"
+        }
+      }
+    },
+    {
+      id: "xianying",
+      name: "显应宫",
+      page: "xianying.html",
+      desc: "漳港仙岐 · 地下古宫与妈祖泥塑群像",
+      modes: {
+        drive: {
+          label: "自驾",
+          meta: "福州市区约 40–50 公里 · 车程约 50–70 分钟",
+          steps: [
+            "导航“显应宫”（漳港街道仙岐），经机场高速、滨海通道前往。",
+            "景区设有停车区域，按现场指引停放后步行至宫门。"
+          ],
+          tip: "节假日车位紧张，建议早到；宫庙参观请遵守现场规定。"
+        },
+        transit: {
+          label: "地铁·公交",
+          meta: "地铁 6 号线 + 公交 625 路",
+          steps: [
+            "乘 6 号线至“鹤上站”，C 口出站步行约 620–800 米到荷叶垱（沙京路口）站。",
+            "换乘 625 路公交至“仙岐（显应宫）”站，再步行约 450 米到达。",
+            "也可在长乐城区乘长乐—仙岐—机场方向专线，或打车、网约车前往。"
+          ],
+          tip: "公交班次较疏，建议提前查询发车时间；多人同行或带老人儿童，打车、自驾更省心。"
+        },
+        bike: {
+          label: "骑行",
+          meta: "距城区约 20 公里 · 不建议骑行",
+          steps: [
+            "显应宫位于漳港滨海片区，与吴航城区距离较远，沿途以公路为主。",
+            "若确需骑行，请提前规划路线、补给与返程，并注意大车和天气变化。"
+          ],
+          tip: "更推荐自驾、公交接驳或打车；到达后在景区周边步行游览。"
+        },
+        walk: {
+          label: "步行",
+          meta: "公交站至宫门约 450 米",
+          steps: [
+            "在 625 路“仙岐（显应宫）”站下车后，沿指示步行约 450 米。",
+            "宫庙内部及周边请步行参观，勿在机动车道上逗留。"
+          ],
+          tip: "夏季注意防晒，海边风大时妥善保管随身物品。"
+        }
+      }
+    },
+    {
+      id: "mazu",
+      name: "妈祖文化",
+      page: "mazu.html",
+      desc: "显应宫妈祖像 · 湿地妈祖广场",
+      modes: {
+        drive: {
+          label: "自驾",
+          meta: "显应宫约 40–50 公里；湿地妈祖广场另约 20 公里",
+          steps: [
+            "前往显应宫：导航“显应宫”，参观地下古宫与妈祖泥塑群像。",
+            "前往湿地妈祖广场：导航“文石村天妃庙”，车辆停于妈祖庙停车点后，步行经妈祖广场、马山炮台、登文道。"
+          ],
+          tip: "两处不在同一位置，若一天内都去，建议自驾并预留充足车程。"
+        },
+        transit: {
+          label: "地铁·公交",
+          meta: "地铁 + 公交 / 打车接驳",
+          steps: [
+            "显应宫：6 号线鹤上站 C 口转 625 路至仙岐（显应宫）站。",
+            "湿地妈祖广场：可乘 632 路至“文石岭”站后步行前往；或在吴航站、湿地片区打车接驳。"
+          ],
+          tip: "远郊公交班次有限，建议结合打车与实时导航安排。"
+        },
+        bike: {
+          label: "骑行",
+          meta: "远郊点位不建议长距离骑行",
+          steps: [
+            "显应宫、妈祖广场与城区之间距离较远，不适合全程骑行。",
+            "抵达后可在妈祖广场、登文道等步行区域慢行。"
+          ],
+          tip: "湿地园区内可使用共享单车，但仅限园区指定区域骑行。"
+        },
+        walk: {
+          label: "步行",
+          meta: "广场及栈道步行游览",
+          steps: [
+            "妈祖广场位于牛山顶，可沿栈道步行到达，俯瞰湿地全景。",
+            "可串联马山炮台、登文道等点位，全程以步行为主。"
+          ],
+          tip: "部分路段有台阶与坡道，注意防滑；观鸟、参观请保持安静。"
+        }
+      }
+    },
+    {
+      id: "sights",
+      name: "名胜古迹",
+      page: "sights.html",
+      desc: "琴江满族村 · 猴屿洞天岩等",
+      modes: {
+        drive: {
+          label: "自驾",
+          meta: "城区至琴江约 10 公里内 · 点位间约 15–30 分钟车程",
+          steps: [
+            "导航“琴江满族村”，村口广场可停车后步行进村。",
+            "前往猴屿洞天岩等点位可依次导航，景点间建议自驾或包车衔接。"
+          ],
+          tip: "村内道路较窄，请按指引停车，勿堵塞消防通道。"
+        },
+        transit: {
+          label: "地铁·公交",
+          meta: "地铁 6 号线 + 公交 619 / 614 路",
+          steps: [
+            "乘 6 号线至“郑和站”，A 口出站步行约 200 米到经纬苑小区站。",
+            "换乘 619 路至“琴江满族村”站；前往猴屿洞天岩可乘 619 路或 614 路。",
+            "也可在城区打车前往，车程约 20–30 分钟。"
+          ],
+          tip: "乡村公交班次间隔较大，建议提前查好返程时间。"
+        },
+        bike: {
+          label: "骑行",
+          meta: "点位分散 · 不建议全程骑行",
+          steps: [
+            "琴江、猴屿等点位之间距离不一，部分路段为乡道，不适合长距离骑行。",
+            "到达后可在村内步行、慢游。"
+          ],
+          tip: "若在城区内骑行接驳，请注意遵守交通规则。"
+        },
+        walk: {
+          label: "步行",
+          meta: "村内步行游览",
+          steps: [
+            "琴江满族村为历史村落，建议停车后步行参观八旗营房、老街与江边。",
+            "公交站到村口步行约数百米。"
+          ],
+          tip: "部分古建筑为文物保护单位，请勿攀爬、刻画。"
+        }
+      }
+    },
+    {
+      id: "wetland",
+      name: "滨海风光",
+      page: "wetland.html",
+      desc: "闽江河口国家湿地公园 · 下沙海滨",
+      modes: {
+        drive: {
+          label: "自驾",
+          meta: "城区至湿地约 20 余公里 · 车程约 40–60 分钟",
+          steps: [
+            "湿地：导航“闽江河口国家湿地公园”或“闽江河口湿地博物馆”，园区设有免费停车场（车位有限）。",
+            "下沙海滨：导航“下沙海滨度假村”，沿滨海大通道行驶，停车后步行至沙滩。",
+            "湿地与下沙之间有一定距离，建议自驾或打车串联。"
+          ],
+          tip: "湿地曾进行整体提升改造，部分区域开放情况以“闽江口生态湿地”官方信息为准，出发前请确认开放与停车。"
+        },
+        transit: {
+          label: "地铁·公交",
+          meta: "旅游专线 / 公交 + 地铁接驳",
+          steps: [
+            "湿地：可乘旅游专线 1 路（长乐公交枢纽站 / 旅游集散中心—湿地博物馆，每日约 2 班，发车时间以官方为准）；或乘 630 路至闽江湿地博物馆站、639 路快线。",
+            "地铁接驳：6 号线吴航站出站后换乘 632 路，再视情况打车短驳。",
+            "下沙：6 号线万寿站出站后打车约 20 分钟，或乘 645 路公交前往下沙方向。"
+          ],
+          tip: "远郊公交与专线班次少、末班较早，建议提前查询；湿地博物馆通常周二至周日 9:00–16:00 开放，周一闭馆。"
+        },
+        bike: {
+          label: "骑行",
+          meta: "园区内可骑行 · 城区至湿地不建议",
+          steps: [
+            "湿地园区内设有共享单车与骑行驿站，可在指定区域骑行、串联栈道与观鸟点。",
+            "从城区到湿地距离较远，不建议长距离骑行。",
+            "下沙海滨以沙滩步行为主，注意潮汐与防晒。"
+          ],
+          tip: "骑行请走指定道路，勿进入保护区核心区域。"
+        },
+        walk: {
+          label: "步行",
+          meta: "园区栈道与海岸步道",
+          steps: [
+            "湿地可沿卧龙滩涂栈道、砥砺观光道、百榕文化街等步行游览，在观鸟亭停留观察。",
+            "下沙海滨可沿海岸步道散步，注意涨潮与安全警示。"
+          ],
+          tip: "观鸟保持安静、不投喂、不惊扰鸟类；海边注意风浪与潮汐。"
+        }
+      }
+    }
+  ];
+
+  var destTabs = document.getElementById("destTabs");
+  var modeTabs = document.getElementById("modeTabs");
+  var panels = document.getElementById("modePanels");
+  var destDesc = document.getElementById("destDesc");
+  if (!destTabs || !modeTabs || !panels) return;
+
+  var curDest = DATA[0].id;
+  var curMode = "drive";
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function renderDest() {
+    destTabs.innerHTML = DATA.map(function (d) {
+      var active = d.id === curDest ? " active" : "";
+      return '<button type="button" class="dest-tab' + active + '" data-dest="' + d.id + '" role="tab" aria-selected="' + (d.id === curDest) + '">' + esc(d.name) + "</button>";
+    }).join("");
+    var cur = DATA.filter(function (x) { return x.id === curDest; })[0];
+    if (destDesc && cur) destDesc.textContent = cur.desc;
+  }
+
+  function renderModes() {
+    var d = DATA.filter(function (x) { return x.id === curDest; })[0];
+    if (!d) return;
+
+    var modeOrder = ["drive", "transit", "bike", "walk"];
+    modeTabs.innerHTML = modeOrder.map(function (m) {
+      var info = d.modes[m];
+      var active = m === curMode ? " active" : "";
+      return '<button type="button" class="mode-tab' + active + '" data-mode="' + m + '" role="tab" aria-selected="' + (m === curMode) + '">' + esc(info.label) + "</button>";
+    }).join("");
+
+    var info = d.modes[curMode];
+    var steps = info.steps.map(function (s) {
+      return "<li>" + esc(s) + "</li>";
+    }).join("");
+
+    panels.innerHTML =
+      '<div class="mode-panel active" role="tabpanel">' +
+        '<div class="mode-meta">' + esc(info.meta) + "</div>" +
+        '<ol class="t-steps">' + steps + "</ol>" +
+        '<div class="t-tip"><b>温馨提示：</b>' + esc(info.tip) + "</div>" +
+      "</div>";
+  }
+
+  function renderAll() {
+    renderDest();
+    renderModes();
+  }
+
+  destTabs.addEventListener("click", function (e) {
+    var btn = e.target.closest(".dest-tab");
+    if (!btn) return;
+    curDest = btn.getAttribute("data-dest");
+    curMode = "drive";
+    renderAll();
+  });
+
+  modeTabs.addEventListener("click", function (e) {
+    var btn = e.target.closest(".mode-tab");
+    if (!btn) return;
+    curMode = btn.getAttribute("data-mode");
+    renderModes();
+  });
+
+  renderAll();
+})();
+
+/* ===== 游览指南：景区周边住宿选项卡 ===== */
+(function () {
+  "use strict";
+
+  // 住宿信息整理自政府文旅推荐、携程/Trip.com 等公开页面；价格为检索时点参考，
+  // 会随日期、房型与旺季浮动，实际房价、房态与退改政策请以预订平台为准。
+  var STAY = [
+    {
+      id: "wuhang",
+      name: "吴航城区",
+      desc: "和平街 · 郑和公园 · 河下街美食圈，地铁 6 号线可达，首次来长乐的首选落脚地",
+      hotels: [
+        {
+          name: "维也纳国际酒店（长乐吴航地铁站店）",
+          type: "连锁舒适型",
+          loc: "吴航街道郑和东路 431 号，近十洋/吴航地铁站与步行街，距和平街约 1 公里",
+          price: "约 ¥166 起",
+          sub: "/晚 · 公开平台参考",
+          note: "房间较新，配停车场与新能源充电桩，含早及商务配套，平台评分约 4.9。",
+          fit: "家庭出行、商务差旅，看重交通与卫生稳定"
+        },
+        {
+          name: "聚谊宾馆（十洋地铁站店）",
+          type: "经济型宾馆",
+          loc: "吴航路十洋新村，步行约 5 分钟到十洋站，周边商场与美食街密集",
+          price: "",
+          sub: "",
+          note: "价格实惠、出行觅食方便，适合短期过渡；部分房间设施偏旧，建议先看近期评价。",
+          fit: "预算型旅客、单人或双人短住"
+        },
+        {
+          name: "汇景酒店（长乐朝阳路店）",
+          type: "经济型宾馆",
+          loc: "吴航街道朝阳北路 6 号，近冰心文学馆、冰心公园",
+          price: "",
+          sub: "",
+          note: "位置好、价格公道；但有住客反映设施偏旧、临街略吵，对安静要求高请谨慎选择。",
+          fit: "预算型、对位置敏感的旅客"
+        },
+        {
+          name: "国惠酒店（长乐城区店）",
+          type: "规模型酒店",
+          loc: "长乐城区核心，约 240 间客房，近商圈与交通枢纽",
+          price: "",
+          sub: "",
+          note: "本地大型酒店，房间与接待能力充足，适合团队、家庭聚会与会议接待。",
+          fit: "团队出游、家庭聚会、需要多间房"
+        }
+      ]
+    },
+    {
+      id: "zhanggang",
+      name: "漳港·显应宫",
+      desc: "显应宫 · 妈祖文化 · 长乐机场，适合拜谒妈祖、机场中转与自驾出行",
+      hotels: [
+        {
+          name: "名巢酒店（长乐国际机场店）",
+          type: "民宿式酒店",
+          loc: "漳港街道仙岐村五区 211 号，距显应宫约 220 米",
+          price: "",
+          sub: "",
+          note: "平台评分约 4.7，免费接送机与停车，房间干净、配巨幕投影，房东接待热情。",
+          fit: "显应宫拜谒、机场中转、自驾家庭"
+        },
+        {
+          name: "榕豪公寓（长乐国际机场店）",
+          type: "公寓",
+          loc: "漳港街道仙岐村七区 133 号，距显应宫约 320 米",
+          price: "",
+          sub: "",
+          note: "平台评分约 9.8，免费接送机与停车，公寓式空间，适合多人同行或稍长住。",
+          fit: "多人同行、家庭、中转过夜"
+        },
+        {
+          name: "如家睿柏·云酒店（长乐机场店）",
+          type: "连锁酒店",
+          loc: "漳港街道漳湖路 666-66 号，距显应宫约 1 公里，距机场约 6–10 分钟车程",
+          price: "",
+          sub: "",
+          note: "连锁标准化管理，提供 24 小时接机与定时送机、免费停车，周边生活配套齐全。",
+          fit: "机场中转、看重连锁卫生与稳定"
+        },
+        {
+          name: "柯百户农家墅院",
+          type: "农家院",
+          loc: "漳港街道百户村前厅新村 68 号，近显应宫与南澳海滩",
+          price: "",
+          sub: "",
+          note: "约 12 间房，可接机，配有棋牌、KTV 等设施，农家氛围浓厚。",
+          fit: "团体、自驾、喜欢农家体验"
+        }
+      ]
+    },
+    {
+      id: "xiasha",
+      name: "下沙·江田",
+      desc: "下沙海滨度假村 · 王母礁 · 东湖，看海赶海、亲子度假，旺季房源紧张",
+      hotels: [
+        {
+          name: "海平面公寓（长乐下沙海滩店）",
+          type: "公寓/家庭房",
+          loc: "江田镇下沙村附近，距下沙村约 270 米，步行可达海滩",
+          price: "约 ¥150–290",
+          sub: "/晚 · 公开平台参考",
+          note: "平台评分约 9.9，公寓房型空间较大，适合家庭与情侣，可步行到海边。",
+          fit: "亲子家庭、情侣、想住公寓的旅客"
+        },
+        {
+          name: "海洛别院",
+          type: "民宿",
+          loc: "江田镇下沙村，距下沙村约 160 米，步行即达",
+          price: "约 ¥230–290",
+          sub: "/晚 · 公开平台参考",
+          note: "平台评分约 9.7，紧邻沙滩，住客口碑较好，适合看海与赶海。",
+          fit: "亲子、情侣、海边度假"
+        },
+        {
+          name: "禾季酒店（长乐江田广场店）",
+          type: "经济连锁",
+          loc: "江田镇中心广场一带，近下沙与滨海大道",
+          price: "约 ¥120 起",
+          sub: "/晚 · 公开平台参考",
+          note: "位于镇中心、价格亲民，自驾前往下沙、东湖较为方便。",
+          fit: "预算出行、自驾、短途过夜"
+        },
+        {
+          name: "我家民宿 / 宏莺民宿",
+          type: "民宿",
+          loc: "江田镇下沙周边，各约 14 间房",
+          price: "",
+          sub: "",
+          note: "长乐区文旅部门推荐的下沙周边民宿，适合家庭与小团体，旺季建议提前预订。",
+          fit: "家庭、小团体、海边度假"
+        },
+        {
+          name: "下沙听澜居民宿",
+          type: "特色民宿",
+          loc: "江田镇滨海大道，下沙海滨度假区北侧，距长乐东站约 9.5 公里",
+          price: "约 ¥500 起",
+          sub: "/晚 · 公开平台参考，含特色“蛋蛋屋”",
+          note: "约 50 间房、可接待约 120 人，含网红“蛋蛋屋”等特色房型，适合体验式度假。",
+          fit: "追求特色房型的亲子家庭（预算充足）"
+        }
+      ]
+    },
+    {
+      id: "meihua",
+      name: "梅花·湿地",
+      desc: "闽江河口湿地 · 梅花古城 · 鳝鱼滩，观鸟摄影与渔家海鲜，民宿数量较少",
+      hotels: [
+        {
+          name: "梅城壹号民宿",
+          type: "精品民宿",
+          loc: "梅花镇海滨路 190 号，近鳝鱼滩湿地与梅花古城",
+          price: "约 ¥230 起",
+          sub: "/晚 · 公开平台参考",
+          note: "入选福州“福派民宿”、曾获人气民宿称号，临海观鸟、环境佳，约 10 间房。",
+          fit: "观鸟摄影、家庭、慢游古城"
+        },
+        {
+          name: "海上梅城民宿",
+          type: "民宿",
+          loc: "梅花镇，近鳝鱼滩湿地",
+          price: "",
+          sub: "",
+          note: "约 11 间房，是梅花镇较早的特色民宿之一，方便看海与品尝渔家海鲜。",
+          fit: "观鸟、海鲜美食、小团体"
+        },
+        {
+          name: "潮汐里民宿",
+          type: "民宿",
+          loc: "梅花镇（本地文旅推荐）",
+          price: "",
+          sub: "",
+          note: "本地媒体推荐的梅花镇住宿，适合逛古城、赶海与品尝渔家菜。",
+          fit: "慢游、情侣、家庭"
+        },
+        {
+          name: "金峰国惠大酒店",
+          type: "规模型酒店",
+          loc: "金峰镇，距梅花、湿地有一定车程",
+          price: "",
+          sub: "",
+          note: "约 80 间房的本地大型酒店，标准化接待能力强；若主打湿地观鸟，建议优先选梅花镇民宿。",
+          fit: "自驾团队、需要标准酒店的旅客"
+        }
+      ]
+    },
+    {
+      id: "qinjiang",
+      name: "琴江·猴屿",
+      desc: "琴江满族村 · 猴屿侨乡，特色民宿与露营体验，酒店较少、建议自驾",
+      hotels: [
+        {
+          name: "番客故事民宿",
+          type: "特色民宿",
+          loc: "猴屿乡建新路 5 号，近猴屿侨乡与洞天岩",
+          price: "",
+          sub: "",
+          note: "由上世纪 80 年代侨房改造，一楼咖啡、二楼客房，怀旧文艺，可体验侨乡文化。",
+          fit: "文艺旅客、情侣、小众慢游"
+        },
+        {
+          name: "猴屿绿皮火车住宿",
+          type: "主题特色",
+          loc: "猴屿乡，由火车车厢改造",
+          price: "",
+          sub: "",
+          note: "特色火车主题住宿，可容纳约 22 人，适合团体与亲子体验。",
+          fit: "亲子、团体、特色体验"
+        },
+        {
+          name: "福旅房车营地（猴屿）",
+          type: "露营/房车",
+          loc: "猴屿乡，约 5 辆房车",
+          price: "",
+          sub: "",
+          note: "房车露营，可携带宠物，配有停车与公共区域，适合露营爱好者。",
+          fit: "露营、自驾、带宠物出行"
+        },
+        {
+          name: "锦至民宿",
+          type: "庭院民宿",
+          loc: "鹤上镇新览村新光 324 号，环山庭院",
+          price: "",
+          sub: "",
+          note: "庭院开阔、环境安静，适合喜欢山居的旅客；距琴江、猴屿需一定车程。",
+          fit: "避世度假、自驾、家庭"
+        }
+      ]
+    }
+  ];
+
+  var stayTabs = document.getElementById("stayTabs");
+  var stayPanel = document.getElementById("stayPanel");
+  var stayDesc = document.getElementById("stayDesc");
+  if (!stayTabs || !stayPanel) return;
+
+  var curStay = STAY[0].id;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function renderStayTabs() {
+    stayTabs.innerHTML = STAY.map(function (d) {
+      var active = d.id === curStay ? " active" : "";
+      return '<button type="button" class="dest-tab' + active + '" data-stay="' + d.id + '" role="tab" aria-selected="' + (d.id === curStay) + '">' + esc(d.name) + "</button>";
+    }).join("");
+    var cur = STAY.filter(function (x) { return x.id === curStay; })[0];
+    if (stayDesc && cur) stayDesc.textContent = cur.desc;
+  }
+
+  function renderStayCards() {
+    var d = STAY.filter(function (x) { return x.id === curStay; })[0];
+    if (!d) return;
+    stayPanel.innerHTML = d.hotels.map(function (h) {
+      var priceHtml = h.price
+        ? '<div class="stay-price">' + esc(h.price) + '<span class="unit">' + esc(h.sub || "") + "</span></div>"
+        : '<div class="stay-price free">价格以预订平台实时为准</div>';
+      return '<article class="stay-card">' +
+        '<div class="stay-top">' +
+          '<h3 class="stay-name">' + esc(h.name) + "</h3>" +
+          '<span class="stay-type">' + esc(h.type) + "</span>" +
+        "</div>" +
+        '<div class="stay-loc">' + esc(h.loc) + "</div>" +
+        priceHtml +
+        '<p class="stay-note">' + esc(h.note) + "</p>" +
+        '<div class="stay-fit"><b>适合：</b>' + esc(h.fit) + "</div>" +
+      "</article>";
+    }).join("");
+  }
+
+  stayTabs.addEventListener("click", function (e) {
+    var btn = e.target.closest(".dest-tab");
+    if (!btn) return;
+    curStay = btn.getAttribute("data-stay");
+    renderStayTabs();
+    renderStayCards();
+  });
+
+  renderStayTabs();
+  renderStayCards();
+})();
+
+/* 吴航影像展 · 展厅自动轮播：每 8 秒平滑滚动到下一个展厅（逐厅递增、循环） */
+(function () {
+  var halls = Array.prototype.slice.call(document.querySelectorAll('.ex-hall'));
+  if (!halls.length) return;
+
+  // 8 秒（用户要求 10–15 秒区间调整为 8 秒）；测试可通过 window.__EX_INTERVAL 覆盖
+  var INTERVAL = window.__EX_INTERVAL || 8000;
+  var timer = null;
+  var idx = 0;
+
+  // 固定导航高度 + 留白：PC 72px、手机 64px，另留 16px 间距
+  function headerOffset() {
+    return (window.innerWidth <= 768 ? 64 : 72) + 16;
+  }
+
+  function isActive() {
+    var view = document.querySelector('.view.active');
+    // 手机端单文件：仅展览视图激活时运行；电脑端多页无 .view，始终运行
+    return !view || view.getAttribute('data-view') === 'exhibition';
+  }
+
+  // 取当前最靠近“导航下方”位置的展厅序号（仅用于手动滚动后的同步）
+  function currentIndex() {
+    var anchor = window.scrollY + headerOffset() + 8;
+    var best = 0;
+    var bestDist = Infinity;
+    halls.forEach(function (h, i) {
+      var top = h.getBoundingClientRect().top + window.scrollY;
+      var dist = Math.abs(top - anchor);
+      if (dist < bestDist) { bestDist = dist; best = i; }
+    });
+    return best;
+  }
+
+  // 自动滚动窗口截止时间：窗口内允许在滚动停止后做位置校正
+  var autoLock = 0;
+  var correctTimer = null;
+  var idleTimer = null;
+
+  function scrollToHall(behavior) {
+    var h = halls[idx];
+    var top = h.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top - headerOffset(), behavior: behavior });
+  }
+
+  // 图片/字体懒加载会改变文档高度，动画结束后按最新位置校正一次
+  function correctPosition() {
+    if (Date.now() > autoLock) return;
+    var h = halls[idx];
+    if (!h) return;
+    var top = h.getBoundingClientRect().top + window.scrollY;
+    var want = top - headerOffset();
+    if (Math.abs(window.scrollY - want) > 8) {
+      window.scrollTo({ top: want, behavior: 'auto' });
+    }
+  }
+
+  // 精确滚动到指定展厅，标题与介绍完整露出，不被固定导航遮挡
+  function goTo(i) {
+    idx = ((i % halls.length) + halls.length) % halls.length;
+    autoLock = Date.now() + 2000;
+    scrollToHall('smooth');
+    clearTimeout(correctTimer);
+    correctTimer = setTimeout(correctPosition, 1200);
+  }
+
+  // 滚动停止（120ms 无新事件）后校正，覆盖长距离平滑动画
+  window.addEventListener('scroll', function () {
+    if (Date.now() > autoLock) return;
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(correctPosition, 120);
+  }, { passive: true });
+
+  function tick() {
+    if (!isActive() || document.hidden) return;
+    goTo(idx + 1);
+  }
+
+  function start() {
+    stop();
+    timer = setInterval(tick, INTERVAL);
+  }
+
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  // 用户手动操作后：同步到当前所在展厅并重新计时，避免刚浏览就被跳走
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (evt) {
+    window.addEventListener(evt, function () {
+      if (!isActive()) return;
+      autoLock = 0; // 用户手动浏览，不再强制校正
+      idx = currentIndex();
+      start();
+    }, { passive: true });
+  });
+
+  // 切走展览视图 / 页面隐藏时停止，回来时重启
+  window.addEventListener('hashchange', function () {
+    if (isActive()) { idx = currentIndex(); start(); } else { stop(); }
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stop();
+    else if (isActive()) start();
+  });
+
+  idx = currentIndex();
+  start();
+
+  // 调试/自测钩子（不影响正常使用）
+  window.__exGo = goTo;
+  window.__exGetIdx = function () { return idx; };
+})();
+
+
+/* ===== 单文件 hash 路由：视图切换 / 导航高亮 / 进场补全 ===== */
+(function () {
+  "use strict";
+  var views = Array.prototype.slice.call(document.querySelectorAll(".view"));
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav-menu a"));
+  function current() {
+    var h = (location.hash || "").replace(/^#\/?/, "");
+    return h || "home";
+  }
+  function show(key) {
+    var target = null;
+    views.forEach(function (v) {
+      var on = v.getAttribute("data-view") === key;
+      v.classList.toggle("active", on);
+      if (on) target = v;
+    });
+    if (!target) { target = views[0]; views[0].classList.add("active"); }
+    links.forEach(function (a) {
+      a.classList.toggle("active", a.getAttribute("href") === "#/" + target.getAttribute("data-view"));
+    });
+    target.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+    document.body.classList.remove("drawer-open");
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", function () { show(current()); });
+  show(current());
+})();
+
+</script>
+</body>
+</html>
